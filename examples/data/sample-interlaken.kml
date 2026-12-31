@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up sample data for the KML example (approximate positions, not for navigation). -->
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Interlaken sample</name>
+    <Style id="meadow">
+      <LineStyle><color>ff2a7d1e</color><width>3</width></LineStyle>
+      <PolyStyle><color>6640c060</color></PolyStyle>
+    </Style>
+    <Style id="ferry">
+      <LineStyle><color>ffe06a00</color><width>5</width></LineStyle>
+    </Style>
+    <Style id="station">
+      <IconStyle><color>ff2222dd</color><scale>1.2</scale></IconStyle>
+    </Style>
+    <Style id="view">
+      <IconStyle><color>ff00d4ff</color><scale>1.4</scale></IconStyle>
+    </Style>
+    <Folder>
+      <name>Areas and routes</name>
+      <Placemark id="meadow">
+        <name>Höhematte (with a hole)</name>
+        <description>The meadow in the middle of the town.</description>
+        <styleUrl>#meadow</styleUrl>
+        <Polygon>
+          <outerBoundaryIs><LinearRing><coordinates>
+            7.8545,46.6857 7.8592,46.6878 7.8628,46.6894 7.8640,46.6879 7.8600,46.6857 7.8558,46.6841 7.8545,46.6857
+          </coordinates></LinearRing></outerBoundaryIs>
+          <innerBoundaryIs><LinearRing><coordinates>
+            7.8578,46.6867 7.8595,46.6874 7.8603,46.6867 7.8586,46.6860 7.8578,46.6867
+          </coordinates></LinearRing></innerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark id="aare">
+        <name>Walk along the Aare</name>
+        <styleUrl>#ferry</styleUrl>
+        <LineString><tessellate>1</tessellate><coordinates>
+          7.8500,46.6828 7.8540,46.6838 7.8580,46.6836 7.8625,46.6848 7.8670,46.6870 7.8700,46.6905
+        </coordinates></LineString>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Places</name>
+      <Placemark id="west">
+        <name>Interlaken West</name>
+        <styleUrl>#station</styleUrl>
+        <Point><coordinates>7.8508,46.6828</coordinates></Point>
+      </Placemark>
+      <Placemark id="ost">
+        <name>Interlaken Ost</name>
+        <styleUrl>#station</styleUrl>
+        <Point><coordinates>7.8690,46.6905</coordinates></Point>
+      </Placemark>
+      <Placemark id="harder">
+        <name>Harder Kulm</name>
+        <ExtendedData><Data name="elevation"><value>1322</value></Data></ExtendedData>
+        <styleUrl>#view</styleUrl>
+        <Point><coordinates>7.8517,46.6972</coordinates></Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

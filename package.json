@@ -1,0 +1,54 @@
+{
+  "name": "shape-pipe-viewer",
+  "version": "0.9.0",
+  "description": "OpenLayers-compatible 3D map framework based on three.js",
+  "type": "module",
+  "files": [
+    "dist",
+    "doc",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.ts",
+    "build": "tsc --noEmit && vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "license": "BSD-2-Clause",
+  "dependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
+    "@types/three": "^0.187.0",
+    "3d-tiles-renderer": "^0.5.5",
+    "geotiff": "^3.0.5",
+    "pbf": "^5.2.1",
+    "pmtiles": "^4.5.0",
+    "proj4": "^2.23.0",
+    "web-ifc": "^0.0.81"
+  },
+  "peerDependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.12",
+    "@types/pbf": "^3.0.5",
+    "jsdom": "^31.3.0",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

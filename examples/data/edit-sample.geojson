@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"name": "Zermatt station"},
+      "geometry": {"type": "Point", "coordinates": [7.7482, 46.0243]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "Gornergrat", "elevation": 3089},
+      "geometry": {"type": "Point", "coordinates": [7.7846, 45.9834]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "Sunnegga", "elevation": 2288},
+      "geometry": {"type": "Point", "coordinates": [7.7727, 46.0176]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "Gornergrat railway (sketch)"},
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[7.7482, 46.0238], [7.7528, 46.0158], [7.7495, 46.0068], [7.7555, 45.9995], [7.7542, 45.9905], [7.7655, 45.9865], [7.7846, 45.9834]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "Village (sketch)"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[7.7405, 46.0145], [7.7495, 46.0135], [7.7535, 46.0215], [7.7525, 46.0285], [7.7455, 46.0295], [7.7425, 46.0225], [7.7405, 46.0145]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "Area with a hole"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [[7.765, 45.997], [7.785, 45.997], [7.785, 46.009], [7.765, 46.009], [7.765, 45.997]],
+          [[7.771, 46.0005], [7.771, 46.0055], [7.779, 46.0055], [7.779, 46.0005], [7.771, 46.0005]]
+        ]
+      }
+    }
+  ]
+}

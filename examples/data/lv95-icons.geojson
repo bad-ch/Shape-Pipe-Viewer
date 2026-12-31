@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "name": "Lauterbrunnen (illustrative sample data)",
+  "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:EPSG::2056"}},
+  "features": [
+    {"type":"Feature","properties":{"kind":"trail","name":"Valley trail"},"geometry":{"type":"LineString","coordinates":[[2635960,1160890],[2636005,1160760],[2636045,1160570],[2636030,1160420],[2635965,1160265],[2635905,1160080],[2635960,1159920],[2636075,1159800],[2636160,1159735]]}},
+    {"type":"Feature","properties":{"kind":"camping","name":"Campsite"},"geometry":{"type":"Polygon","coordinates":[[[2636105,1159660],[2636270,1159680],[2636255,1159810],[2636150,1159825],[2636095,1159750],[2636105,1159660]]]}},
+    {"type":"Feature","properties":{"kind":"protected","name":"Protected meadow"},"geometry":{"type":"Polygon","coordinates":[[[2635800,1160300],[2635930,1160330],[2635950,1160520],[2635830,1160540],[2635800,1160300]],[[2635845,1160390],[2635850,1160450],[2635900,1160455],[2635895,1160395],[2635845,1160390]]]}},
+    {"type":"Feature","properties":{"name":"Station","icon":"train","color":"#1c4fa0"},"geometry":{"type":"Point","coordinates":[2635960,1160905]}},
+    {"type":"Feature","properties":{"name":"Parking","icon":"local_parking","color":"#1c6dd0"},"geometry":{"type":"Point","coordinates":[2636030,1160790]}},
+    {"type":"Feature","properties":{"name":"Information","icon":"info","color":"#0b7285","rx":20},"geometry":{"type":"Point","coordinates":[2636075,1160430]}},
+    {"type":"Feature","properties":{"name":"Restaurant","icon":"restaurant","color":"#7048e8"},"geometry":{"type":"Point","coordinates":[2635940,1160320]}},
+    {"type":"Feature","properties":{"name":"Waterfall","icon":"water_drop","color":"#1098ad"},"geometry":{"type":"Point","coordinates":[2635850,1160170]}},
+    {"type":"Feature","properties":{"name":"Viewpoint","icon":"photo_camera","color":"#343a40","rz":30,"fixed":true},"geometry":{"type":"Point","coordinates":[2635870,1160060]}},
+    {"type":"Feature","properties":{"name":"Rockfall warning","icon":"warning","color":"#c92a2a","ry":15},"geometry":{"type":"Point","coordinates":[2635975,1159905]}},
+    {"type":"Feature","properties":{"name":"Camping","icon":"camping","color":"#2b8a3e"},"geometry":{"type":"Point","coordinates":[2636180,1159740]}},
+    {"type":"Feature","properties":{"name":"Trail arrow 1.5","icon":"navigation","color":"#d9480f","rx":90,"rz":168,"fixed":true,"anchor":"center"},"geometry":{"type":"Point","coordinates":[2636025,1160665]}},
+    {"type":"Feature","properties":{"name":"Trail arrow 2.5","icon":"navigation","color":"#d9480f","rx":90,"rz":-157,"fixed":true,"anchor":"center"},"geometry":{"type":"Point","coordinates":[2635997.5,1160342.5]}},
+    {"type":"Feature","properties":{"name":"Trail arrow 3.5","icon":"navigation","color":"#d9480f","rx":90,"rz":161,"fixed":true,"anchor":"center"},"geometry":{"type":"Point","coordinates":[2635932.5,1160000]}}
+  ]
+}

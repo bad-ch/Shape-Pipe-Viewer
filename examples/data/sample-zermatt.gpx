@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up sample data for the GPX example (approximate positions, elevations and times, not for navigation). -->
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="spv">
+  <wpt lat="46.0243" lon="7.7483"><ele>1608</ele><name>Zermatt</name></wpt>
+  <wpt lat="45.9912" lon="7.7075"><ele>2583</ele><name>Schwarzsee</name></wpt>
+  <wpt lat="45.9822" lon="7.6767"><ele>3260</ele><name>Hörnlihütte</name></wpt>
+  <rte>
+    <name>Way down to Zermatt (planned)</name>
+    <rtept lat="45.9912" lon="7.7075"/>
+    <rtept lat="45.9990" lon="7.7180"/>
+    <rtept lat="46.0080" lon="7.7310"/>
+    <rtept lat="46.0243" lon="7.7483"/>
+  </rte>
+  <trk>
+    <name>Hike to the Hörnlihütte</name>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="46.0243" lon="7.7483"><ele>1608</ele><time>2026-07-14T06:00:00Z</time></trkpt>
+      <trkpt lat="46.0185" lon="7.7492"><ele>1630</ele><time>2026-07-14T06:12:00Z</time></trkpt>
+      <trkpt lat="46.0125" lon="7.7500"><ele>1672</ele><time>2026-07-14T06:25:00Z</time></trkpt>
+      <trkpt lat="46.0092" lon="7.7430"><ele>1770</ele><time>2026-07-14T06:48:00Z</time></trkpt>
+      <trkpt lat="46.0055" lon="7.7345"><ele>1867</ele><time>2026-07-14T07:10:00Z</time></trkpt>
+    </trkseg>
+    <!-- a second segment: the cable car was taken in between -->
+    <trkseg>
+      <trkpt lat="45.9912" lon="7.7075"><ele>2583</ele><time>2026-07-14T07:35:00Z</time></trkpt>
+      <trkpt lat="45.9885" lon="7.6990"><ele>2720</ele><time>2026-07-14T08:05:00Z</time></trkpt>
+      <trkpt lat="45.9860" lon="7.6900"><ele>2850</ele><time>2026-07-14T08:35:00Z</time></trkpt>
+      <trkpt lat="45.9838" lon="7.6842"><ele>3010</ele><time>2026-07-14T09:10:00Z</time></trkpt>
+      <trkpt lat="45.9822" lon="7.6767"><ele>3260</ele><time>2026-07-14T10:05:00Z</time></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

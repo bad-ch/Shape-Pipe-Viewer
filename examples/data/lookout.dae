@@ -1,0 +1,1471 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2008/03/COLLADASchema" version="1.5.0">
+  <asset>
+    <contributor>
+      <author>Shape-Pipe-Viewer</author>
+      <authoring_tool>tools/make-sample-collada.mjs</authoring_tool>
+    </contributor>
+    <coverage>
+      <geographic_location>
+        <longitude>7.4381</longitude>
+        <latitude>46.9189</latitude>
+        <altitude mode="relativeToGround">0</altitude>
+      </geographic_location>
+    </coverage>
+    <created>2026-12-30T00:00:00Z</created>
+    <modified>2026-12-30T00:00:00Z</modified>
+    <title>Lookout tower and hut</title>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="stone-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.56 0.55 0.53 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="timber-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.55 0.36 0.2 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="planks-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.72 0.54 0.33 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="roof-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.62 0.2 0.15 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="plaster-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.92 0.89 0.8 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="door-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.2 0.3 0.24 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="glass-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.45 0.68 0.88 1</color></diffuse>
+            <transparent opaque="A_ONE"><color>1 1 1 1</color></transparent>
+            <transparency><float>0.6</float></transparency>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="steel-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.3 0.32 0.35 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="flag-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.85 0.1 0.1 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+    <effect id="white-effect">
+      <profile_COMMON>
+        <technique sid="common">
+          <lambert>
+            <diffuse><color>0.96 0.96 0.96 1</color></diffuse>
+          </lambert>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="stone" name="stone"><instance_effect url="#stone-effect"/></material>
+    <material id="timber" name="timber"><instance_effect url="#timber-effect"/></material>
+    <material id="planks" name="planks"><instance_effect url="#planks-effect"/></material>
+    <material id="roof" name="roof"><instance_effect url="#roof-effect"/></material>
+    <material id="plaster" name="plaster"><instance_effect url="#plaster-effect"/></material>
+    <material id="door" name="door"><instance_effect url="#door-effect"/></material>
+    <material id="glass" name="glass"><instance_effect url="#glass-effect"/></material>
+    <material id="steel" name="steel"><instance_effect url="#steel-effect"/></material>
+    <material id="flag" name="flag"><instance_effect url="#flag-effect"/></material>
+    <material id="white" name="white"><instance_effect url="#white-effect"/></material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="foundation" name="foundation">
+      <mesh>
+        <source id="foundation-positions">
+          <float_array id="foundation-positions-array" count="72">-4 4 -3 4 4 -3 4 -4 -3 -4 -4 -3 -4 -4 0.4 4 -4 0.4 4 4 0.4 -4 4 0.4 -4 -4 -3 4 -4 -3 4 -4 0.4 -4 -4 0.4 4 -4 -3 4 4 -3 4 4 0.4 4 -4 0.4 4 4 -3 -4 4 -3 -4 4 0.4 4 4 0.4 -4 4 -3 -4 -4 -3 -4 -4 0.4 -4 4 0.4</float_array>
+          <technique_common>
+            <accessor source="#foundation-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="foundation-normals">
+          <float_array id="foundation-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#foundation-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="foundation-vertices"><input semantic="POSITION" source="#foundation-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#foundation-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#foundation-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="post-south-west" name="post-south-west">
+      <mesh>
+        <source id="post-south-west-positions">
+          <float_array id="post-south-west-positions-array" count="72">-3.4 -3 0.4 -3 -3 0.4 -3 -3.4 0.4 -3.4 -3.4 0.4 -2.16 -2.16 16 -1.84 -2.16 16 -1.84 -1.84 16 -2.16 -1.84 16 -3.4 -3.4 0.4 -3 -3.4 0.4 -1.84 -2.16 16 -2.16 -2.16 16 -3 -3.4 0.4 -3 -3 0.4 -1.84 -1.84 16 -1.84 -2.16 16 -3 -3 0.4 -3.4 -3 0.4 -2.16 -1.84 16 -1.84 -1.84 16 -3.4 -3 0.4 -3.4 -3.4 0.4 -2.16 -2.16 16 -2.16 -1.84 16</float_array>
+          <technique_common>
+            <accessor source="#post-south-west-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="post-south-west-normals">
+          <float_array id="post-south-west-normals-array" count="18">0 0 -1 0 0 1 0 -0.9969 0.0792 0.9972 0 -0.0742 0 0.9972 -0.0742 -0.9969 0 0.0792</float_array>
+          <technique_common>
+            <accessor source="#post-south-west-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="post-south-west-vertices"><input semantic="POSITION" source="#post-south-west-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#post-south-west-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#post-south-west-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="post-south-east" name="post-south-east">
+      <mesh>
+        <source id="post-south-east-positions">
+          <float_array id="post-south-east-positions-array" count="72">3 -3 0.4 3.4 -3 0.4 3.4 -3.4 0.4 3 -3.4 0.4 1.84 -2.16 16 2.16 -2.16 16 2.16 -1.84 16 1.84 -1.84 16 3 -3.4 0.4 3.4 -3.4 0.4 2.16 -2.16 16 1.84 -2.16 16 3.4 -3.4 0.4 3.4 -3 0.4 2.16 -1.84 16 2.16 -2.16 16 3.4 -3 0.4 3 -3 0.4 1.84 -1.84 16 2.16 -1.84 16 3 -3 0.4 3 -3.4 0.4 1.84 -2.16 16 1.84 -1.84 16</float_array>
+          <technique_common>
+            <accessor source="#post-south-east-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="post-south-east-normals">
+          <float_array id="post-south-east-normals-array" count="18">0 0 -1 0 0 1 0 -0.9969 0.0792 0.9969 0 0.0792 0 0.9972 -0.0742 -0.9972 0 -0.0742</float_array>
+          <technique_common>
+            <accessor source="#post-south-east-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="post-south-east-vertices"><input semantic="POSITION" source="#post-south-east-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#post-south-east-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#post-south-east-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="post-north-east" name="post-north-east">
+      <mesh>
+        <source id="post-north-east-positions">
+          <float_array id="post-north-east-positions-array" count="72">3 3.4 0.4 3.4 3.4 0.4 3.4 3 0.4 3 3 0.4 1.84 1.84 16 2.16 1.84 16 2.16 2.16 16 1.84 2.16 16 3 3 0.4 3.4 3 0.4 2.16 1.84 16 1.84 1.84 16 3.4 3 0.4 3.4 3.4 0.4 2.16 2.16 16 2.16 1.84 16 3.4 3.4 0.4 3 3.4 0.4 1.84 2.16 16 2.16 2.16 16 3 3.4 0.4 3 3 0.4 1.84 1.84 16 1.84 2.16 16</float_array>
+          <technique_common>
+            <accessor source="#post-north-east-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="post-north-east-normals">
+          <float_array id="post-north-east-normals-array" count="18">0 0 -1 0 0 1 0 -0.9972 -0.0742 0.9969 0 0.0792 0 0.9969 0.0792 -0.9972 0 -0.0742</float_array>
+          <technique_common>
+            <accessor source="#post-north-east-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="post-north-east-vertices"><input semantic="POSITION" source="#post-north-east-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#post-north-east-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#post-north-east-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="post-north-west" name="post-north-west">
+      <mesh>
+        <source id="post-north-west-positions">
+          <float_array id="post-north-west-positions-array" count="72">-3.4 3.4 0.4 -3 3.4 0.4 -3 3 0.4 -3.4 3 0.4 -2.16 1.84 16 -1.84 1.84 16 -1.84 2.16 16 -2.16 2.16 16 -3.4 3 0.4 -3 3 0.4 -1.84 1.84 16 -2.16 1.84 16 -3 3 0.4 -3 3.4 0.4 -1.84 2.16 16 -1.84 1.84 16 -3 3.4 0.4 -3.4 3.4 0.4 -2.16 2.16 16 -1.84 2.16 16 -3.4 3.4 0.4 -3.4 3 0.4 -2.16 1.84 16 -2.16 2.16 16</float_array>
+          <technique_common>
+            <accessor source="#post-north-west-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="post-north-west-normals">
+          <float_array id="post-north-west-normals-array" count="18">0 0 -1 0 0 1 0 -0.9972 -0.0742 0.9972 0 -0.0742 0 0.9969 0.0792 -0.9969 0 0.0792</float_array>
+          <technique_common>
+            <accessor source="#post-north-west-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="post-north-west-vertices"><input semantic="POSITION" source="#post-north-west-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#post-north-west-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#post-north-west-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="beam-0" name="beam-0">
+      <mesh>
+        <source id="beam-0-positions">
+          <float_array id="beam-0-positions-array" count="72">-3 0.08 -0.12 3 0.08 -0.12 3 -0.08 -0.12 -3 -0.08 -0.12 -3 -0.08 0.12 3 -0.08 0.12 3 0.08 0.12 -3 0.08 0.12 -3 -0.08 -0.12 3 -0.08 -0.12 3 -0.08 0.12 -3 -0.08 0.12 3 -0.08 -0.12 3 0.08 -0.12 3 0.08 0.12 3 -0.08 0.12 3 0.08 -0.12 -3 0.08 -0.12 -3 0.08 0.12 3 0.08 0.12 -3 0.08 -0.12 -3 -0.08 -0.12 -3 -0.08 0.12 -3 0.08 0.12</float_array>
+          <technique_common>
+            <accessor source="#beam-0-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="beam-0-normals">
+          <float_array id="beam-0-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#beam-0-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="beam-0-vertices"><input semantic="POSITION" source="#beam-0-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#beam-0-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#beam-0-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="beam-1" name="beam-1">
+      <mesh>
+        <source id="beam-1-positions">
+          <float_array id="beam-1-positions-array" count="72">-2.7 0.08 -0.12 2.7 0.08 -0.12 2.7 -0.08 -0.12 -2.7 -0.08 -0.12 -2.7 -0.08 0.12 2.7 -0.08 0.12 2.7 0.08 0.12 -2.7 0.08 0.12 -2.7 -0.08 -0.12 2.7 -0.08 -0.12 2.7 -0.08 0.12 -2.7 -0.08 0.12 2.7 -0.08 -0.12 2.7 0.08 -0.12 2.7 0.08 0.12 2.7 -0.08 0.12 2.7 0.08 -0.12 -2.7 0.08 -0.12 -2.7 0.08 0.12 2.7 0.08 0.12 -2.7 0.08 -0.12 -2.7 -0.08 -0.12 -2.7 -0.08 0.12 -2.7 0.08 0.12</float_array>
+          <technique_common>
+            <accessor source="#beam-1-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="beam-1-normals">
+          <float_array id="beam-1-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#beam-1-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="beam-1-vertices"><input semantic="POSITION" source="#beam-1-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#beam-1-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#beam-1-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="beam-2" name="beam-2">
+      <mesh>
+        <source id="beam-2-positions">
+          <float_array id="beam-2-positions-array" count="72">-2.4 0.08 -0.12 2.4 0.08 -0.12 2.4 -0.08 -0.12 -2.4 -0.08 -0.12 -2.4 -0.08 0.12 2.4 -0.08 0.12 2.4 0.08 0.12 -2.4 0.08 0.12 -2.4 -0.08 -0.12 2.4 -0.08 -0.12 2.4 -0.08 0.12 -2.4 -0.08 0.12 2.4 -0.08 -0.12 2.4 0.08 -0.12 2.4 0.08 0.12 2.4 -0.08 0.12 2.4 0.08 -0.12 -2.4 0.08 -0.12 -2.4 0.08 0.12 2.4 0.08 0.12 -2.4 0.08 -0.12 -2.4 -0.08 -0.12 -2.4 -0.08 0.12 -2.4 0.08 0.12</float_array>
+          <technique_common>
+            <accessor source="#beam-2-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="beam-2-normals">
+          <float_array id="beam-2-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#beam-2-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="beam-2-vertices"><input semantic="POSITION" source="#beam-2-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#beam-2-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#beam-2-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="beam-3" name="beam-3">
+      <mesh>
+        <source id="beam-3-positions">
+          <float_array id="beam-3-positions-array" count="72">-2.1 0.08 -0.12 2.1 0.08 -0.12 2.1 -0.08 -0.12 -2.1 -0.08 -0.12 -2.1 -0.08 0.12 2.1 -0.08 0.12 2.1 0.08 0.12 -2.1 0.08 0.12 -2.1 -0.08 -0.12 2.1 -0.08 -0.12 2.1 -0.08 0.12 -2.1 -0.08 0.12 2.1 -0.08 -0.12 2.1 0.08 -0.12 2.1 0.08 0.12 2.1 -0.08 0.12 2.1 0.08 -0.12 -2.1 0.08 -0.12 -2.1 0.08 0.12 2.1 0.08 0.12 -2.1 0.08 -0.12 -2.1 -0.08 -0.12 -2.1 -0.08 0.12 -2.1 0.08 0.12</float_array>
+          <technique_common>
+            <accessor source="#beam-3-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="beam-3-normals">
+          <float_array id="beam-3-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#beam-3-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="beam-3-vertices"><input semantic="POSITION" source="#beam-3-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#beam-3-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#beam-3-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="step" name="step">
+      <mesh>
+        <source id="step-positions">
+          <float_array id="step-positions-array" count="72">-0.17 0.55 -0.05 0.17 0.55 -0.05 0.17 -0.55 -0.05 -0.17 -0.55 -0.05 -0.17 -0.55 0.05 0.17 -0.55 0.05 0.17 0.55 0.05 -0.17 0.55 0.05 -0.17 -0.55 -0.05 0.17 -0.55 -0.05 0.17 -0.55 0.05 -0.17 -0.55 0.05 0.17 -0.55 -0.05 0.17 0.55 -0.05 0.17 0.55 0.05 0.17 -0.55 0.05 0.17 0.55 -0.05 -0.17 0.55 -0.05 -0.17 0.55 0.05 0.17 0.55 0.05 -0.17 0.55 -0.05 -0.17 -0.55 -0.05 -0.17 -0.55 0.05 -0.17 0.55 0.05</float_array>
+          <technique_common>
+            <accessor source="#step-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="step-normals">
+          <float_array id="step-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#step-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="step-vertices"><input semantic="POSITION" source="#step-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#step-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#step-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="deck" name="deck">
+      <mesh>
+        <source id="deck-positions">
+          <float_array id="deck-positions-array" count="72">-2.9 2.9 16 2.9 2.9 16 2.9 -2.9 16 -2.9 -2.9 16 -2.9 -2.9 16.2 2.9 -2.9 16.2 2.9 2.9 16.2 -2.9 2.9 16.2 -2.9 -2.9 16 2.9 -2.9 16 2.9 -2.9 16.2 -2.9 -2.9 16.2 2.9 -2.9 16 2.9 2.9 16 2.9 2.9 16.2 2.9 -2.9 16.2 2.9 2.9 16 -2.9 2.9 16 -2.9 2.9 16.2 2.9 2.9 16.2 -2.9 2.9 16 -2.9 -2.9 16 -2.9 -2.9 16.2 -2.9 2.9 16.2</float_array>
+          <technique_common>
+            <accessor source="#deck-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="deck-normals">
+          <float_array id="deck-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#deck-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="deck-vertices"><input semantic="POSITION" source="#deck-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#deck-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#deck-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="baluster" name="baluster">
+      <mesh>
+        <source id="baluster-positions">
+          <float_array id="baluster-positions-array" count="72">-0.05 0.05 0 0.05 0.05 0 0.05 -0.05 0 -0.05 -0.05 0 -0.05 -0.05 1.05 0.05 -0.05 1.05 0.05 0.05 1.05 -0.05 0.05 1.05 -0.05 -0.05 0 0.05 -0.05 0 0.05 -0.05 1.05 -0.05 -0.05 1.05 0.05 -0.05 0 0.05 0.05 0 0.05 0.05 1.05 0.05 -0.05 1.05 0.05 0.05 0 -0.05 0.05 0 -0.05 0.05 1.05 0.05 0.05 1.05 -0.05 0.05 0 -0.05 -0.05 0 -0.05 -0.05 1.05 -0.05 0.05 1.05</float_array>
+          <technique_common>
+            <accessor source="#baluster-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="baluster-normals">
+          <float_array id="baluster-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#baluster-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="baluster-vertices"><input semantic="POSITION" source="#baluster-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#baluster-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#baluster-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="handrail" name="handrail">
+      <mesh>
+        <source id="handrail-positions">
+          <float_array id="handrail-positions-array" count="72">-2.9 0.07 1.05 2.9 0.07 1.05 2.9 -0.07 1.05 -2.9 -0.07 1.05 -2.9 -0.07 1.15 2.9 -0.07 1.15 2.9 0.07 1.15 -2.9 0.07 1.15 -2.9 -0.07 1.05 2.9 -0.07 1.05 2.9 -0.07 1.15 -2.9 -0.07 1.15 2.9 -0.07 1.05 2.9 0.07 1.05 2.9 0.07 1.15 2.9 -0.07 1.15 2.9 0.07 1.05 -2.9 0.07 1.05 -2.9 0.07 1.15 2.9 0.07 1.15 -2.9 0.07 1.05 -2.9 -0.07 1.05 -2.9 -0.07 1.15 -2.9 0.07 1.15</float_array>
+          <technique_common>
+            <accessor source="#handrail-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="handrail-normals">
+          <float_array id="handrail-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#handrail-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="handrail-vertices"><input semantic="POSITION" source="#handrail-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#handrail-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#handrail-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="column" name="column">
+      <mesh>
+        <source id="column-positions">
+          <float_array id="column-positions-array" count="72">-0.11 0.11 0 0.11 0.11 0 0.11 -0.11 0 -0.11 -0.11 0 -0.11 -0.11 2.7 0.11 -0.11 2.7 0.11 0.11 2.7 -0.11 0.11 2.7 -0.11 -0.11 0 0.11 -0.11 0 0.11 -0.11 2.7 -0.11 -0.11 2.7 0.11 -0.11 0 0.11 0.11 0 0.11 0.11 2.7 0.11 -0.11 2.7 0.11 0.11 0 -0.11 0.11 0 -0.11 0.11 2.7 0.11 0.11 2.7 -0.11 0.11 0 -0.11 -0.11 0 -0.11 -0.11 2.7 -0.11 0.11 2.7</float_array>
+          <technique_common>
+            <accessor source="#column-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="column-normals">
+          <float_array id="column-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#column-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="column-vertices"><input semantic="POSITION" source="#column-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#column-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#column-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="tower-roof" name="tower-roof">
+      <mesh>
+        <source id="tower-roof-positions">
+          <float_array id="tower-roof-positions-array" count="48">-3.4 3.4 18.9 3.4 3.4 18.9 3.4 -3.4 18.9 -3.4 -3.4 18.9 -3.4 -3.4 18.9 3.4 -3.4 18.9 0 0 21.4 3.4 -3.4 18.9 3.4 3.4 18.9 0 0 21.4 3.4 3.4 18.9 -3.4 3.4 18.9 0 0 21.4 -3.4 3.4 18.9 -3.4 -3.4 18.9 0 0 21.4</float_array>
+          <technique_common>
+            <accessor source="#tower-roof-positions-array" count="16" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="tower-roof-normals">
+          <float_array id="tower-roof-normals-array" count="15">0 0 -1 0 -0.5924 0.8057 0.5924 0 0.8057 0 0.5924 0.8057 -0.5924 0 0.8057</float_array>
+          <technique_common>
+            <accessor source="#tower-roof-normals-array" count="5" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="tower-roof-vertices"><input semantic="POSITION" source="#tower-roof-positions"/></vertices>
+        <triangles material="surface" count="6">
+          <input semantic="VERTEX" source="#tower-roof-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#tower-roof-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 7 2 8 2 9 2 10 3 11 3 12 3 13 4 14 4 15 4</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="flagpole" name="flagpole">
+      <mesh>
+        <source id="flagpole-positions">
+          <float_array id="flagpole-positions-array" count="72">-0.04 0.04 21.2 0.04 0.04 21.2 0.04 -0.04 21.2 -0.04 -0.04 21.2 -0.04 -0.04 24 0.04 -0.04 24 0.04 0.04 24 -0.04 0.04 24 -0.04 -0.04 21.2 0.04 -0.04 21.2 0.04 -0.04 24 -0.04 -0.04 24 0.04 -0.04 21.2 0.04 0.04 21.2 0.04 0.04 24 0.04 -0.04 24 0.04 0.04 21.2 -0.04 0.04 21.2 -0.04 0.04 24 0.04 0.04 24 -0.04 0.04 21.2 -0.04 -0.04 21.2 -0.04 -0.04 24 -0.04 0.04 24</float_array>
+          <technique_common>
+            <accessor source="#flagpole-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="flagpole-normals">
+          <float_array id="flagpole-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#flagpole-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="flagpole-vertices"><input semantic="POSITION" source="#flagpole-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#flagpole-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#flagpole-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="cloth" name="cloth">
+      <mesh>
+        <source id="cloth-positions">
+          <float_array id="cloth-positions-array" count="72">0.04 0.02 22.7 1.44 0.02 22.7 1.44 -0.02 22.7 0.04 -0.02 22.7 0.04 -0.02 23.9 1.44 -0.02 23.9 1.44 0.02 23.9 0.04 0.02 23.9 0.04 -0.02 22.7 1.44 -0.02 22.7 1.44 -0.02 23.9 0.04 -0.02 23.9 1.44 -0.02 22.7 1.44 0.02 22.7 1.44 0.02 23.9 1.44 -0.02 23.9 1.44 0.02 22.7 0.04 0.02 22.7 0.04 0.02 23.9 1.44 0.02 23.9 0.04 0.02 22.7 0.04 -0.02 22.7 0.04 -0.02 23.9 0.04 0.02 23.9</float_array>
+          <technique_common>
+            <accessor source="#cloth-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="cloth-normals">
+          <float_array id="cloth-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#cloth-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="cloth-vertices"><input semantic="POSITION" source="#cloth-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#cloth-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#cloth-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="cross-bar" name="cross-bar">
+      <mesh>
+        <source id="cross-bar-positions">
+          <float_array id="cross-bar-positions-array" count="72">0.34 0.03 23.18 1.14 0.03 23.18 1.14 -0.03 23.18 0.34 -0.03 23.18 0.34 -0.03 23.42 1.14 -0.03 23.42 1.14 0.03 23.42 0.34 0.03 23.42 0.34 -0.03 23.18 1.14 -0.03 23.18 1.14 -0.03 23.42 0.34 -0.03 23.42 1.14 -0.03 23.18 1.14 0.03 23.18 1.14 0.03 23.42 1.14 -0.03 23.42 1.14 0.03 23.18 0.34 0.03 23.18 0.34 0.03 23.42 1.14 0.03 23.42 0.34 0.03 23.18 0.34 -0.03 23.18 0.34 -0.03 23.42 0.34 0.03 23.42</float_array>
+          <technique_common>
+            <accessor source="#cross-bar-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="cross-bar-normals">
+          <float_array id="cross-bar-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#cross-bar-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="cross-bar-vertices"><input semantic="POSITION" source="#cross-bar-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#cross-bar-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#cross-bar-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="cross-stem" name="cross-stem">
+      <mesh>
+        <source id="cross-stem-positions">
+          <float_array id="cross-stem-positions-array" count="72">0.62 0.035 22.9 0.86 0.035 22.9 0.86 -0.035 22.9 0.62 -0.035 22.9 0.62 -0.035 23.7 0.86 -0.035 23.7 0.86 0.035 23.7 0.62 0.035 23.7 0.62 -0.035 22.9 0.86 -0.035 22.9 0.86 -0.035 23.7 0.62 -0.035 23.7 0.86 -0.035 22.9 0.86 0.035 22.9 0.86 0.035 23.7 0.86 -0.035 23.7 0.86 0.035 22.9 0.62 0.035 22.9 0.62 0.035 23.7 0.86 0.035 23.7 0.62 0.035 22.9 0.62 -0.035 22.9 0.62 -0.035 23.7 0.62 0.035 23.7</float_array>
+          <technique_common>
+            <accessor source="#cross-stem-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="cross-stem-normals">
+          <float_array id="cross-stem-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#cross-stem-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="cross-stem-vertices"><input semantic="POSITION" source="#cross-stem-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#cross-stem-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#cross-stem-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="plinth" name="plinth">
+      <mesh>
+        <source id="plinth-positions">
+          <float_array id="plinth-positions-array" count="72">-4.2 3.2 -3 4.2 3.2 -3 4.2 -3.2 -3 -4.2 -3.2 -3 -4.2 -3.2 0.5 4.2 -3.2 0.5 4.2 3.2 0.5 -4.2 3.2 0.5 -4.2 -3.2 -3 4.2 -3.2 -3 4.2 -3.2 0.5 -4.2 -3.2 0.5 4.2 -3.2 -3 4.2 3.2 -3 4.2 3.2 0.5 4.2 -3.2 0.5 4.2 3.2 -3 -4.2 3.2 -3 -4.2 3.2 0.5 4.2 3.2 0.5 -4.2 3.2 -3 -4.2 -3.2 -3 -4.2 -3.2 0.5 -4.2 3.2 0.5</float_array>
+          <technique_common>
+            <accessor source="#plinth-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="plinth-normals">
+          <float_array id="plinth-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#plinth-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="plinth-vertices"><input semantic="POSITION" source="#plinth-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#plinth-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#plinth-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="walls" name="walls">
+      <mesh>
+        <source id="walls-positions">
+          <float_array id="walls-positions-array" count="72">-4 3 0.5 4 3 0.5 4 -3 0.5 -4 -3 0.5 -4 -3 3.4 4 -3 3.4 4 3 3.4 -4 3 3.4 -4 -3 0.5 4 -3 0.5 4 -3 3.4 -4 -3 3.4 4 -3 0.5 4 3 0.5 4 3 3.4 4 -3 3.4 4 3 0.5 -4 3 0.5 -4 3 3.4 4 3 3.4 -4 3 0.5 -4 -3 0.5 -4 -3 3.4 -4 3 3.4</float_array>
+          <technique_common>
+            <accessor source="#walls-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="walls-normals">
+          <float_array id="walls-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#walls-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="walls-vertices"><input semantic="POSITION" source="#walls-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#walls-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#walls-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="hut-roof" name="hut-roof">
+      <mesh>
+        <source id="hut-roof-positions">
+          <float_array id="hut-roof-positions-array" count="54">-4.5 -3.6 3.3 4.5 -3.6 3.3 4.5 0 5.7 -4.5 0 5.7 -4.5 0 5.7 4.5 0 5.7 4.5 3.6 3.3 -4.5 3.6 3.3 -4.5 3.6 3.3 4.5 3.6 3.3 4.5 -3.6 3.3 -4.5 -3.6 3.3 -4.5 -3.6 3.3 -4.5 0 5.7 -4.5 3.6 3.3 4.5 -3.6 3.3 4.5 3.6 3.3 4.5 0 5.7</float_array>
+          <technique_common>
+            <accessor source="#hut-roof-positions-array" count="18" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="hut-roof-normals">
+          <float_array id="hut-roof-normals-array" count="15">0 -0.5547 0.8321 0 0.5547 0.8321 0 0 -1 -1 0 0 1 0 0</float_array>
+          <technique_common>
+            <accessor source="#hut-roof-normals-array" count="5" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="hut-roof-vertices"><input semantic="POSITION" source="#hut-roof-positions"/></vertices>
+        <triangles material="surface" count="8">
+          <input semantic="VERTEX" source="#hut-roof-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#hut-roof-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 15 4 16 4 17 4</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="chimney" name="chimney">
+      <mesh>
+        <source id="chimney-positions">
+          <float_array id="chimney-positions-array" count="72">1.8 1.4 4 2.6 1.4 4 2.6 0.6 4 1.8 0.6 4 1.8 0.6 6.3 2.6 0.6 6.3 2.6 1.4 6.3 1.8 1.4 6.3 1.8 0.6 4 2.6 0.6 4 2.6 0.6 6.3 1.8 0.6 6.3 2.6 0.6 4 2.6 1.4 4 2.6 1.4 6.3 2.6 0.6 6.3 2.6 1.4 4 1.8 1.4 4 1.8 1.4 6.3 2.6 1.4 6.3 1.8 1.4 4 1.8 0.6 4 1.8 0.6 6.3 1.8 1.4 6.3</float_array>
+          <technique_common>
+            <accessor source="#chimney-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="chimney-normals">
+          <float_array id="chimney-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#chimney-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="chimney-vertices"><input semantic="POSITION" source="#chimney-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#chimney-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#chimney-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="door" name="door">
+      <mesh>
+        <source id="door-positions">
+          <float_array id="door-positions-array" count="72">-0.55 -3 0.5 0.55 -3 0.5 0.55 -3.08 0.5 -0.55 -3.08 0.5 -0.55 -3.08 2.6 0.55 -3.08 2.6 0.55 -3 2.6 -0.55 -3 2.6 -0.55 -3.08 0.5 0.55 -3.08 0.5 0.55 -3.08 2.6 -0.55 -3.08 2.6 0.55 -3.08 0.5 0.55 -3 0.5 0.55 -3 2.6 0.55 -3.08 2.6 0.55 -3 0.5 -0.55 -3 0.5 -0.55 -3 2.6 0.55 -3 2.6 -0.55 -3 0.5 -0.55 -3.08 0.5 -0.55 -3.08 2.6 -0.55 -3 2.6</float_array>
+          <technique_common>
+            <accessor source="#door-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="door-normals">
+          <float_array id="door-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#door-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="door-vertices"><input semantic="POSITION" source="#door-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#door-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#door-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="pane" name="pane">
+      <mesh>
+        <source id="pane-positions">
+          <float_array id="pane-positions-array" count="72">-0.6 0.05 -0.55 0.6 0.05 -0.55 0.6 -0.05 -0.55 -0.6 -0.05 -0.55 -0.6 -0.05 0.55 0.6 -0.05 0.55 0.6 0.05 0.55 -0.6 0.05 0.55 -0.6 -0.05 -0.55 0.6 -0.05 -0.55 0.6 -0.05 0.55 -0.6 -0.05 0.55 0.6 -0.05 -0.55 0.6 0.05 -0.55 0.6 0.05 0.55 0.6 -0.05 0.55 0.6 0.05 -0.55 -0.6 0.05 -0.55 -0.6 0.05 0.55 0.6 0.05 0.55 -0.6 0.05 -0.55 -0.6 -0.05 -0.55 -0.6 -0.05 0.55 -0.6 0.05 0.55</float_array>
+          <technique_common>
+            <accessor source="#pane-positions-array" count="24" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="pane-normals">
+          <float_array id="pane-normals-array" count="18">0 0 -1 0 0 1 0 -1 0 1 0 0 0 1 0 -1 0 0</float_array>
+          <technique_common>
+            <accessor source="#pane-normals-array" count="6" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="pane-vertices"><input semantic="POSITION" source="#pane-positions"/></vertices>
+        <triangles material="surface" count="12">
+          <input semantic="VERTEX" source="#pane-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#pane-normals" offset="1"/>
+          <p>0 0 1 0 2 0 0 0 2 0 3 0 4 1 5 1 6 1 4 1 6 1 7 1 8 2 9 2 10 2 8 2 10 2 11 2 12 3 13 3 14 3 12 3 14 3 15 3 16 4 17 4 18 4 16 4 18 4 19 4 20 5 21 5 22 5 20 5 22 5 23 5</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="scene" name="Lookout">
+      <node id="Lookout-tower" name="Lookout tower" type="NODE">
+        <node id="Foundation" name="Foundation" type="NODE">
+          <instance_geometry url="#foundation"><bind_material><technique_common><instance_material symbol="surface" target="#stone"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Post-south-west" name="Post south west" type="NODE">
+          <instance_geometry url="#post-south-west"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Post-south-east" name="Post south east" type="NODE">
+          <instance_geometry url="#post-south-east"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Post-north-east" name="Post north east" type="NODE">
+          <instance_geometry url="#post-north-east"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Post-north-west" name="Post north west" type="NODE">
+          <instance_geometry url="#post-north-west"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Ring-1" name="Ring 1" type="NODE">
+          <node id="Side-1" name="Side 1" type="NODE">
+            <node id="Beam-1.1" name="Beam 1.1" type="NODE">
+              <translate sid="location">0 -2.9 3.8</translate>
+              <instance_geometry url="#beam-0"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-2" name="Side 2" type="NODE">
+            <rotate sid="turn">0 0 1 90</rotate>
+            <node id="Beam-1.2" name="Beam 1.2" type="NODE">
+              <translate sid="location">0 -2.9 3.8</translate>
+              <instance_geometry url="#beam-0"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-3" name="Side 3" type="NODE">
+            <rotate sid="turn">0 0 1 180</rotate>
+            <node id="Beam-1.3" name="Beam 1.3" type="NODE">
+              <translate sid="location">0 -2.9 3.8</translate>
+              <instance_geometry url="#beam-0"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-4" name="Side 4" type="NODE">
+            <rotate sid="turn">0 0 1 270</rotate>
+            <node id="Beam-1.4" name="Beam 1.4" type="NODE">
+              <translate sid="location">0 -2.9 3.8</translate>
+              <instance_geometry url="#beam-0"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+        </node>
+        <node id="Ring-2" name="Ring 2" type="NODE">
+          <node id="Side-1_2" name="Side 1" type="NODE">
+            <node id="Beam-2.1" name="Beam 2.1" type="NODE">
+              <translate sid="location">0 -2.6 7.8</translate>
+              <instance_geometry url="#beam-1"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-2_2" name="Side 2" type="NODE">
+            <rotate sid="turn">0 0 1 90</rotate>
+            <node id="Beam-2.2" name="Beam 2.2" type="NODE">
+              <translate sid="location">0 -2.6 7.8</translate>
+              <instance_geometry url="#beam-1"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-3_2" name="Side 3" type="NODE">
+            <rotate sid="turn">0 0 1 180</rotate>
+            <node id="Beam-2.3" name="Beam 2.3" type="NODE">
+              <translate sid="location">0 -2.6 7.8</translate>
+              <instance_geometry url="#beam-1"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-4_2" name="Side 4" type="NODE">
+            <rotate sid="turn">0 0 1 270</rotate>
+            <node id="Beam-2.4" name="Beam 2.4" type="NODE">
+              <translate sid="location">0 -2.6 7.8</translate>
+              <instance_geometry url="#beam-1"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+        </node>
+        <node id="Ring-3" name="Ring 3" type="NODE">
+          <node id="Side-1_3" name="Side 1" type="NODE">
+            <node id="Beam-3.1" name="Beam 3.1" type="NODE">
+              <translate sid="location">0 -2.3 11.8</translate>
+              <instance_geometry url="#beam-2"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-2_3" name="Side 2" type="NODE">
+            <rotate sid="turn">0 0 1 90</rotate>
+            <node id="Beam-3.2" name="Beam 3.2" type="NODE">
+              <translate sid="location">0 -2.3 11.8</translate>
+              <instance_geometry url="#beam-2"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-3_3" name="Side 3" type="NODE">
+            <rotate sid="turn">0 0 1 180</rotate>
+            <node id="Beam-3.3" name="Beam 3.3" type="NODE">
+              <translate sid="location">0 -2.3 11.8</translate>
+              <instance_geometry url="#beam-2"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-4_3" name="Side 4" type="NODE">
+            <rotate sid="turn">0 0 1 270</rotate>
+            <node id="Beam-3.4" name="Beam 3.4" type="NODE">
+              <translate sid="location">0 -2.3 11.8</translate>
+              <instance_geometry url="#beam-2"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+        </node>
+        <node id="Ring-4" name="Ring 4" type="NODE">
+          <node id="Side-1_4" name="Side 1" type="NODE">
+            <node id="Beam-4.1" name="Beam 4.1" type="NODE">
+              <translate sid="location">0 -2 15.8</translate>
+              <instance_geometry url="#beam-3"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-2_4" name="Side 2" type="NODE">
+            <rotate sid="turn">0 0 1 90</rotate>
+            <node id="Beam-4.2" name="Beam 4.2" type="NODE">
+              <translate sid="location">0 -2 15.8</translate>
+              <instance_geometry url="#beam-3"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-3_4" name="Side 3" type="NODE">
+            <rotate sid="turn">0 0 1 180</rotate>
+            <node id="Beam-4.3" name="Beam 4.3" type="NODE">
+              <translate sid="location">0 -2 15.8</translate>
+              <instance_geometry url="#beam-3"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Side-4_4" name="Side 4" type="NODE">
+            <rotate sid="turn">0 0 1 270</rotate>
+            <node id="Beam-4.4" name="Beam 4.4" type="NODE">
+              <translate sid="location">0 -2 15.8</translate>
+              <instance_geometry url="#beam-3"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+        </node>
+        <node id="Flight-1" name="Flight 1" type="NODE">
+          <node id="Step-1.1" name="Step 1.1" type="NODE">
+            <translate sid="location">-1.6 -0.65 0.625</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.2" name="Step 1.2" type="NODE">
+            <translate sid="location">-1.387 -0.65 0.85</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.3" name="Step 1.3" type="NODE">
+            <translate sid="location">-1.174 -0.65 1.075</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.4" name="Step 1.4" type="NODE">
+            <translate sid="location">-0.961 -0.65 1.3</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.5" name="Step 1.5" type="NODE">
+            <translate sid="location">-0.748 -0.65 1.525</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.6" name="Step 1.6" type="NODE">
+            <translate sid="location">-0.535 -0.65 1.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.7" name="Step 1.7" type="NODE">
+            <translate sid="location">-0.322 -0.65 1.975</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.8" name="Step 1.8" type="NODE">
+            <translate sid="location">-0.109 -0.65 2.2</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.9" name="Step 1.9" type="NODE">
+            <translate sid="location">0.104 -0.65 2.425</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.10" name="Step 1.10" type="NODE">
+            <translate sid="location">0.317 -0.65 2.65</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.11" name="Step 1.11" type="NODE">
+            <translate sid="location">0.53 -0.65 2.875</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.12" name="Step 1.12" type="NODE">
+            <translate sid="location">0.743 -0.65 3.1</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.13" name="Step 1.13" type="NODE">
+            <translate sid="location">0.956 -0.65 3.325</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.14" name="Step 1.14" type="NODE">
+            <translate sid="location">1.169 -0.65 3.55</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.15" name="Step 1.15" type="NODE">
+            <translate sid="location">1.382 -0.65 3.775</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-1.16" name="Step 1.16" type="NODE">
+            <translate sid="location">1.595 -0.65 4</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+        </node>
+        <node id="Flight-2" name="Flight 2" type="NODE">
+          <node id="Step-2.1" name="Step 2.1" type="NODE">
+            <translate sid="location">1.6 0.65 4.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.2" name="Step 2.2" type="NODE">
+            <translate sid="location">1.387 0.65 4.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.3" name="Step 2.3" type="NODE">
+            <translate sid="location">1.174 0.65 4.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.4" name="Step 2.4" type="NODE">
+            <translate sid="location">0.961 0.65 5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.5" name="Step 2.5" type="NODE">
+            <translate sid="location">0.748 0.65 5.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.6" name="Step 2.6" type="NODE">
+            <translate sid="location">0.535 0.65 5.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.7" name="Step 2.7" type="NODE">
+            <translate sid="location">0.322 0.65 5.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.8" name="Step 2.8" type="NODE">
+            <translate sid="location">0.109 0.65 6</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.9" name="Step 2.9" type="NODE">
+            <translate sid="location">-0.104 0.65 6.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.10" name="Step 2.10" type="NODE">
+            <translate sid="location">-0.317 0.65 6.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.11" name="Step 2.11" type="NODE">
+            <translate sid="location">-0.53 0.65 6.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.12" name="Step 2.12" type="NODE">
+            <translate sid="location">-0.743 0.65 7</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.13" name="Step 2.13" type="NODE">
+            <translate sid="location">-0.956 0.65 7.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.14" name="Step 2.14" type="NODE">
+            <translate sid="location">-1.169 0.65 7.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.15" name="Step 2.15" type="NODE">
+            <translate sid="location">-1.382 0.65 7.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-2.16" name="Step 2.16" type="NODE">
+            <translate sid="location">-1.595 0.65 8</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+        </node>
+        <node id="Flight-3" name="Flight 3" type="NODE">
+          <node id="Step-3.1" name="Step 3.1" type="NODE">
+            <translate sid="location">-1.6 -0.65 8.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.2" name="Step 3.2" type="NODE">
+            <translate sid="location">-1.387 -0.65 8.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.3" name="Step 3.3" type="NODE">
+            <translate sid="location">-1.174 -0.65 8.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.4" name="Step 3.4" type="NODE">
+            <translate sid="location">-0.961 -0.65 9</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.5" name="Step 3.5" type="NODE">
+            <translate sid="location">-0.748 -0.65 9.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.6" name="Step 3.6" type="NODE">
+            <translate sid="location">-0.535 -0.65 9.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.7" name="Step 3.7" type="NODE">
+            <translate sid="location">-0.322 -0.65 9.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.8" name="Step 3.8" type="NODE">
+            <translate sid="location">-0.109 -0.65 10</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.9" name="Step 3.9" type="NODE">
+            <translate sid="location">0.104 -0.65 10.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.10" name="Step 3.10" type="NODE">
+            <translate sid="location">0.317 -0.65 10.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.11" name="Step 3.11" type="NODE">
+            <translate sid="location">0.53 -0.65 10.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.12" name="Step 3.12" type="NODE">
+            <translate sid="location">0.743 -0.65 11</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.13" name="Step 3.13" type="NODE">
+            <translate sid="location">0.956 -0.65 11.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.14" name="Step 3.14" type="NODE">
+            <translate sid="location">1.169 -0.65 11.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.15" name="Step 3.15" type="NODE">
+            <translate sid="location">1.382 -0.65 11.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-3.16" name="Step 3.16" type="NODE">
+            <translate sid="location">1.595 -0.65 12</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+        </node>
+        <node id="Flight-4" name="Flight 4" type="NODE">
+          <node id="Step-4.1" name="Step 4.1" type="NODE">
+            <translate sid="location">1.6 0.65 12.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.2" name="Step 4.2" type="NODE">
+            <translate sid="location">1.387 0.65 12.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.3" name="Step 4.3" type="NODE">
+            <translate sid="location">1.174 0.65 12.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.4" name="Step 4.4" type="NODE">
+            <translate sid="location">0.961 0.65 13</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.5" name="Step 4.5" type="NODE">
+            <translate sid="location">0.748 0.65 13.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.6" name="Step 4.6" type="NODE">
+            <translate sid="location">0.535 0.65 13.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.7" name="Step 4.7" type="NODE">
+            <translate sid="location">0.322 0.65 13.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.8" name="Step 4.8" type="NODE">
+            <translate sid="location">0.109 0.65 14</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.9" name="Step 4.9" type="NODE">
+            <translate sid="location">-0.104 0.65 14.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.10" name="Step 4.10" type="NODE">
+            <translate sid="location">-0.317 0.65 14.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.11" name="Step 4.11" type="NODE">
+            <translate sid="location">-0.53 0.65 14.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.12" name="Step 4.12" type="NODE">
+            <translate sid="location">-0.743 0.65 15</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.13" name="Step 4.13" type="NODE">
+            <translate sid="location">-0.956 0.65 15.25</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.14" name="Step 4.14" type="NODE">
+            <translate sid="location">-1.169 0.65 15.5</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.15" name="Step 4.15" type="NODE">
+            <translate sid="location">-1.382 0.65 15.75</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Step-4.16" name="Step 4.16" type="NODE">
+            <translate sid="location">-1.595 0.65 16</translate>
+            <instance_geometry url="#step"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+          </node>
+        </node>
+        <node id="Deck" name="Deck" type="NODE">
+          <instance_geometry url="#deck"><bind_material><technique_common><instance_material symbol="surface" target="#planks"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Railing" name="Railing" type="NODE">
+          <node id="Railing-1" name="Railing 1" type="NODE">
+            <node id="Handrail" name="Handrail" type="NODE">
+              <translate sid="location">0 -2.82 16.2</translate>
+              <instance_geometry url="#handrail"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-1" name="Baluster 1" type="NODE">
+              <translate sid="location">-2.82 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-2" name="Baluster 2" type="NODE">
+              <translate sid="location">-2.256 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-3" name="Baluster 3" type="NODE">
+              <translate sid="location">-1.692 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-4" name="Baluster 4" type="NODE">
+              <translate sid="location">-1.128 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-5" name="Baluster 5" type="NODE">
+              <translate sid="location">-0.564 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-6" name="Baluster 6" type="NODE">
+              <translate sid="location">0 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-7" name="Baluster 7" type="NODE">
+              <translate sid="location">0.564 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-8" name="Baluster 8" type="NODE">
+              <translate sid="location">1.128 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-9" name="Baluster 9" type="NODE">
+              <translate sid="location">1.692 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-10" name="Baluster 10" type="NODE">
+              <translate sid="location">2.256 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-11" name="Baluster 11" type="NODE">
+              <translate sid="location">2.82 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Railing-2" name="Railing 2" type="NODE">
+            <rotate sid="turn">0 0 1 90</rotate>
+            <node id="Handrail_2" name="Handrail" type="NODE">
+              <translate sid="location">0 -2.82 16.2</translate>
+              <instance_geometry url="#handrail"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-1_2" name="Baluster 1" type="NODE">
+              <translate sid="location">-2.82 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-2_2" name="Baluster 2" type="NODE">
+              <translate sid="location">-2.256 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-3_2" name="Baluster 3" type="NODE">
+              <translate sid="location">-1.692 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-4_2" name="Baluster 4" type="NODE">
+              <translate sid="location">-1.128 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-5_2" name="Baluster 5" type="NODE">
+              <translate sid="location">-0.564 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-6_2" name="Baluster 6" type="NODE">
+              <translate sid="location">0 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-7_2" name="Baluster 7" type="NODE">
+              <translate sid="location">0.564 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-8_2" name="Baluster 8" type="NODE">
+              <translate sid="location">1.128 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-9_2" name="Baluster 9" type="NODE">
+              <translate sid="location">1.692 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-10_2" name="Baluster 10" type="NODE">
+              <translate sid="location">2.256 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-11_2" name="Baluster 11" type="NODE">
+              <translate sid="location">2.82 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Railing-3" name="Railing 3" type="NODE">
+            <rotate sid="turn">0 0 1 180</rotate>
+            <node id="Handrail_3" name="Handrail" type="NODE">
+              <translate sid="location">0 -2.82 16.2</translate>
+              <instance_geometry url="#handrail"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-1_3" name="Baluster 1" type="NODE">
+              <translate sid="location">-2.82 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-2_3" name="Baluster 2" type="NODE">
+              <translate sid="location">-2.256 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-3_3" name="Baluster 3" type="NODE">
+              <translate sid="location">-1.692 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-4_3" name="Baluster 4" type="NODE">
+              <translate sid="location">-1.128 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-5_3" name="Baluster 5" type="NODE">
+              <translate sid="location">-0.564 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-6_3" name="Baluster 6" type="NODE">
+              <translate sid="location">0 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-7_3" name="Baluster 7" type="NODE">
+              <translate sid="location">0.564 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-8_3" name="Baluster 8" type="NODE">
+              <translate sid="location">1.128 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-9_3" name="Baluster 9" type="NODE">
+              <translate sid="location">1.692 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-10_3" name="Baluster 10" type="NODE">
+              <translate sid="location">2.256 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-11_3" name="Baluster 11" type="NODE">
+              <translate sid="location">2.82 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+          <node id="Railing-4" name="Railing 4" type="NODE">
+            <rotate sid="turn">0 0 1 270</rotate>
+            <node id="Handrail_4" name="Handrail" type="NODE">
+              <translate sid="location">0 -2.82 16.2</translate>
+              <instance_geometry url="#handrail"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-1_4" name="Baluster 1" type="NODE">
+              <translate sid="location">-2.82 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-2_4" name="Baluster 2" type="NODE">
+              <translate sid="location">-2.256 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-3_4" name="Baluster 3" type="NODE">
+              <translate sid="location">-1.692 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-4_4" name="Baluster 4" type="NODE">
+              <translate sid="location">-1.128 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-5_4" name="Baluster 5" type="NODE">
+              <translate sid="location">-0.564 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-6_4" name="Baluster 6" type="NODE">
+              <translate sid="location">0 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-7_4" name="Baluster 7" type="NODE">
+              <translate sid="location">0.564 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-8_4" name="Baluster 8" type="NODE">
+              <translate sid="location">1.128 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-9_4" name="Baluster 9" type="NODE">
+              <translate sid="location">1.692 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-10_4" name="Baluster 10" type="NODE">
+              <translate sid="location">2.256 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+            <node id="Baluster-11_4" name="Baluster 11" type="NODE">
+              <translate sid="location">2.82 -2.82 16.2</translate>
+              <instance_geometry url="#baluster"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+            </node>
+          </node>
+        </node>
+        <node id="Roof-column" name="Roof column" type="NODE">
+          <translate sid="location">-2 -2 16.2</translate>
+          <instance_geometry url="#column"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Roof-column_2" name="Roof column" type="NODE">
+          <translate sid="location">2 -2 16.2</translate>
+          <instance_geometry url="#column"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Roof-column_3" name="Roof column" type="NODE">
+          <translate sid="location">2 2 16.2</translate>
+          <instance_geometry url="#column"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Roof-column_4" name="Roof column" type="NODE">
+          <translate sid="location">-2 2 16.2</translate>
+          <instance_geometry url="#column"><bind_material><technique_common><instance_material symbol="surface" target="#timber"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Tower-roof" name="Tower roof" type="NODE">
+          <instance_geometry url="#tower-roof"><bind_material><technique_common><instance_material symbol="surface" target="#roof"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Flagpole" name="Flagpole" type="NODE">
+          <instance_geometry url="#flagpole"><bind_material><technique_common><instance_material symbol="surface" target="#steel"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Flag" name="Flag" type="NODE">
+          <node id="Cloth" name="Cloth" type="NODE">
+            <instance_geometry url="#cloth"><bind_material><technique_common><instance_material symbol="surface" target="#flag"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Cross-bar" name="Cross bar" type="NODE">
+            <instance_geometry url="#cross-bar"><bind_material><technique_common><instance_material symbol="surface" target="#white"/></technique_common></bind_material></instance_geometry>
+          </node>
+          <node id="Cross-stem" name="Cross stem" type="NODE">
+            <instance_geometry url="#cross-stem"><bind_material><technique_common><instance_material symbol="surface" target="#white"/></technique_common></bind_material></instance_geometry>
+          </node>
+        </node>
+      </node>
+      <node id="Hut" name="Hut" type="NODE">
+        <translate sid="location">12 -5 0</translate>
+        <rotate sid="turn">0 0 1 -20</rotate>
+        <node id="Plinth" name="Plinth" type="NODE">
+          <instance_geometry url="#plinth"><bind_material><technique_common><instance_material symbol="surface" target="#stone"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Walls" name="Walls" type="NODE">
+          <instance_geometry url="#walls"><bind_material><technique_common><instance_material symbol="surface" target="#plaster"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Hut-roof" name="Hut roof" type="NODE">
+          <instance_geometry url="#hut-roof"><bind_material><technique_common><instance_material symbol="surface" target="#roof"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Chimney" name="Chimney" type="NODE">
+          <instance_geometry url="#chimney"><bind_material><technique_common><instance_material symbol="surface" target="#stone"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Door" name="Door" type="NODE">
+          <instance_geometry url="#door"><bind_material><technique_common><instance_material symbol="surface" target="#door"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Window-south" name="Window south" type="NODE">
+          <translate sid="location">-2.6 -3.04 2</translate>
+          <instance_geometry url="#pane"><bind_material><technique_common><instance_material symbol="surface" target="#glass"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Window-south_2" name="Window south" type="NODE">
+          <translate sid="location">-1.45 -3.04 2</translate>
+          <instance_geometry url="#pane"><bind_material><technique_common><instance_material symbol="surface" target="#glass"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Window-south_3" name="Window south" type="NODE">
+          <translate sid="location">1.45 -3.04 2</translate>
+          <instance_geometry url="#pane"><bind_material><technique_common><instance_material symbol="surface" target="#glass"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Window-south_4" name="Window south" type="NODE">
+          <translate sid="location">2.6 -3.04 2</translate>
+          <instance_geometry url="#pane"><bind_material><technique_common><instance_material symbol="surface" target="#glass"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Window-north" name="Window north" type="NODE">
+          <translate sid="location">-2.2 3.04 2</translate>
+          <instance_geometry url="#pane"><bind_material><technique_common><instance_material symbol="surface" target="#glass"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Window-north_2" name="Window north" type="NODE">
+          <translate sid="location">0 3.04 2</translate>
+          <instance_geometry url="#pane"><bind_material><technique_common><instance_material symbol="surface" target="#glass"/></technique_common></bind_material></instance_geometry>
+        </node>
+        <node id="Window-north_3" name="Window north" type="NODE">
+          <translate sid="location">2.2 3.04 2</translate>
+          <instance_geometry url="#pane"><bind_material><technique_common><instance_material symbol="surface" target="#glass"/></technique_common></bind_material></instance_geometry>
+        </node>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#scene"/>
+  </scene>
+</COLLADA>
