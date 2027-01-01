@@ -1,4 +1,4 @@
-﻿# shape-pipe-viewer – OpenLayers-style 3D maps on three.js
+﻿# shape-pipe-viewer – 3D maps on three.js - API definition based on OpenLayers
 
 TypeScript 3D map framework in [`src/`](./src) whose API follows OpenLayers 10 (`Map`, `View`, layers, sources,
 interactions, controls, `proj`, `tilegrid`, …) and renders **only with three.js**. See [plan.md](./plan.md) for the
