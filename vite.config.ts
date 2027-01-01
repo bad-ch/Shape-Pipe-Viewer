@@ -36,7 +36,7 @@ export default defineConfig({
     // every source file is an entry and stays its own module, so that `shape-pipe-viewer/layer/Tile` works
     lib: {entry: globSync('src/**/*.ts'), formats: ['es']},
     rollupOptions: {
-      external: ['three', /^three\//, 'geotiff', 'proj4', 'pbf', '@mapbox/vector-tile', 'pmtiles', 'web-ifc', /^web-ifc\//, /^3d-tiles-renderer/],
+      external: ['three', /^three\//, 'geotiff', 'proj4', 'pbf', '@mapbox/vector-tile', 'pmtiles', 'hyparquet', 'hyparquet-compressors', 'web-ifc', /^web-ifc\//, /^3d-tiles-renderer/],
       output: {preserveModules: true, preserveModulesRoot: 'src', entryFileNames: '[name].js'},
     },
   },

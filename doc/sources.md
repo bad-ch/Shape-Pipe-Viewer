@@ -197,6 +197,44 @@ new OGCApiFeatures({url: 'https://host/collections/buildings', limit: 500, maxPa
 
 Options: `url`, `limit`, `maxPages` (default 10), `strategy` (default `bbox`), `crs`, `bboxCrs`, `datetime`, `filter`, `filterLang`, `params`.
 
+### GeoParquet
+
+A [GeoParquet](https://geoparquet.org/) file read partially with HTTP range requests, without a server in between: the
+footer once, then only the row groups whose bounding box meets the requested extent (parsed by
+[hyparquet](https://github.com/hyparam/hyparquet)).
+
+```ts
+const source = new GeoParquet({
+  url: 'https://data.source.coop/vida/google-microsoft-osm-open-buildings/geoparquet/by_country/country_iso=CHE/CHE.parquet',
+  columns: ['bf_source', 'area_in_meters'],
+  // nothing is requested for coarse, far away terrain tiles
+  strategy: (extent) => (extent[2] - extent[0] <= 4100 ? [extent] : []),
+});
+new VectorLayer({source});
+```
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `url` | | The file; the server has to answer range requests and allow CORS |
+| `file` | | Instead of `url`: an `ArrayBuffer`, or `asyncBufferFromBlob(file)` of hyparquet |
+| `columns` | all but the bounding box | Columns loaded as feature properties |
+| `idColumn` | row number | Column used as feature id |
+| `dataProjection` | from the file | Any CRS registered with `registerProj4` |
+| `maxRowGroups` | `16` | Row groups requested per load, nearest to the centre first |
+| `strategy` | `bbox` | |
+| `compressors` | by the codecs of the file | Snappy is built in, ZSTD, GZIP, Brotli and LZ4 come from `hyparquet-compressors` |
+| `headers` | | Request headers |
+
+`getMetadata()` resolves with `rowCount`, `rowGroups` (rows and extent), `geometryColumn`, `dataProjection`, `extent`
+and the `parquet` footer.
+
+How much is downloaded depends on the file. Partial reads need spatially sorted rows, row groups of some thousand rows and
+a bounding box column (GeoParquet 1.1 `covering`, or `bbox.xmin` …) or the geospatial statistics of Parquet. A row group
+without any of these is always loaded, whatever `maxRowGroups` says. A row group is read as a whole, all its features are
+added, and they stay in memory; limit the extents with `strategy` (or the layer with `minZoom`) for large files.
+
+Only WKB encoded geometries are supported, not the GeoArrow encodings.
+
 ## ArcGIS REST API
 
 Map, image and feature services of ArcGIS Server and ArcGIS Online. The sources of map services follow OpenLayers (`ImageArcGISRest`, `TileArcGISRest`); all three read the legend graphics from the service metadata (`getLegend()`), which the [`Legend` control](interactions-and-controls.md#controls) shows. Examples: [`examples/arcgis.ts`](../examples/arcgis.ts).

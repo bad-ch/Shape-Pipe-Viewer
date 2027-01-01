@@ -40,8 +40,9 @@ Live: <https://bad-ch.github.io/Shape-Pipe-Viewer/> (a few examples need the dev
 | Lights | `AmbientLight`, `DirectionalLight` (azimuth/elevation), `HemisphereLight`, `SunLight` (date + location); `Map#addLight` |
 | Terrain | `TerrainLayer` (`gridSize`, `maxScreenSpaceError`, `drapeSize`, `minDrapeZoom`, `wireframe`, `prefetchLevels`, `maxConcurrentLoads`), `Map#getElevation`, `Map#getCoordinateFromPixel3D`, `Map#setExaggeration` |
 | DTM sources | `DTMGeoTIFF`, `DTMCOG` (blocks decoded in a worker `pool`, kept in a `decodedCacheSize` MiB cache), `DTMGeoTIFFTile` (raster tiles of GeoTIFF; `reuseAncestors` samples deep terrain tiles from coarser data tiles), `DTMEsriAsciiGrid`, `DTMRaster`, `DTMFlat`, `DTMSwissALTI3D` (swisstopo km² COGs found via STAC, with a `fallback` DTM) |
-| 2D on DTM | `TileLayer`, `ImageLayer`, `VectorLayer`, `VectorTileLayer` with XYZ, OSM, TileWMS, ImageWMS, WMTS, OGCMap, OGCMapTile, COG (aerial photos and satellite images), ImageArcGISRest, TileArcGISRest, ArcGISFeatures, WFS, OGCApiFeatures, OGCVectorTile, Protomaps (PMTiles), VectorSource |
+| 2D on DTM | `TileLayer`, `ImageLayer`, `VectorLayer`, `VectorTileLayer` with XYZ, OSM, TileWMS, ImageWMS, WMTS, OGCMap, OGCMapTile, COG (aerial photos and satellite images), ImageArcGISRest, TileArcGISRest, ArcGISFeatures, WFS, OGCApiFeatures, GeoParquet, OGCVectorTile, Protomaps (PMTiles), VectorSource |
 | Vector formats | `GeoJSON`, `JSONFG` (OGC JSON-FG: circular arcs, compound curves, prisms, polyhedra), `GML` (2, 3.1 and 3.2: WFS responses, curves, solids), `KML` (with its styles), `GPX`, `WKT` (read and write) and `MVT` (read), as `format` of a vector (tile) source ([details](doc/vector-data.md#formats)) |
+| GeoParquet | `GeoParquet`: partial reads with HTTP range requests, only the row groups around the view of a large file, parsed by [hyparquet](https://github.com/hyparam/hyparquet) ([details](doc/sources.md#geoparquet)) |
 | ArcGIS REST | Map and image services (`ImageArcGISRest`, `TileArcGISRest`, also cached tiles) and feature services (`ArcGISFeatures`, drawn with the symbology of the service) of ArcGIS Server and ArcGIS Online, with their legend graphics in the `Legend` control ([details](doc/sources.md#arcgis-rest-api)) |
 | Editing | `Draw`, `Modify`, `Select` and `Snap` interactions for draped and 3D vector layers, with sketches as three.js geometry ([details](doc/interactions-and-controls.md#drawing-and-editing-features)) |
 | 3D vectors | `Vector3DLayer`: features as three.js geometry instead of draped (`altitudeMode` absolute / relativeToGround / clampToGround, `extrude` for polygons, screen sized points, px wide lines); `FontIcon` style: symbol font icons standing on the ground with x/y/z rotation |
@@ -82,6 +83,8 @@ WKT or GeoJSON ([details](doc/vector-data.md#kml-gpx-and-wkt)).
 `source-arcgis-map`, `source-arcgis-map-tiled` and `source-arcgis-map-cached` show ArcGIS map services, `source-arcgis-features`
 and `source-arcgis-features-classes` feature services with their symbology and legend
 ([details](doc/sources.md#arcgis-rest-api)).
+`source-geoparquet` shows the buildings of Switzerland out of one 383 MB GeoParquet file, of which only the parts around the
+view are downloaded ([details](doc/sources.md#geoparquet)).
 `line-of-sight` shows the analysis in a small village with a hill and a ridge, mixing terrain, a draped 2D layer, 3D
 vectors, models, COLLADA and IFC.
 `ifc` shows a building information model with the metadata of the clicked element; open your own `.ifc` file in it.

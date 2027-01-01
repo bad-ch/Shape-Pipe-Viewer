@@ -49,6 +49,7 @@ import ifc from './ifc';
 import collada from './collada';
 import lineOfSight from './line-of-sight';
 import {arcgis} from './arcgis';
+import geoparquet from './geoparquet';
 
 const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
@@ -561,6 +562,6 @@ const vector3d: Example[] = [
 /** Need the dev server (its proxy or the mock OGC API), so the static build (GitHub Pages) leaves them out. */
 const DEV_SERVER_ONLY = ['dtm-cog', 'source-ogcapi-maps', 'source-ogcapi-map-tiles', 'source-ogcapi-vector-tiles-swisstopo'];
 
-const all: Example[] = [...dtm, ...raster, ...vector, ...arcgis, ...vector3d, wfs2d, vectorIcons, ...vectorFormats, gml, jsonfg, ...tiles3d, tiles3dSwitzerland, wfsSelect, draw, selectModify, draw3d, vectorEdit, elevationClick, excavation, tunnelXray, ...ifc, collada, lineOfSight];
+const all: Example[] = [...dtm, ...raster, ...vector, ...arcgis, geoparquet, ...vector3d, wfs2d, vectorIcons, ...vectorFormats, gml, jsonfg, ...tiles3d, tiles3dSwitzerland, wfsSelect, draw, selectModify, draw3d, vectorEdit, elevationClick, excavation, tunnelXray, ...ifc, collada, lineOfSight];
 
 export const examples = import.meta.env.PROD ? all.filter((e) => !DEV_SERVER_ONLY.includes(e.id)) : all;

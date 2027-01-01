@@ -57,6 +57,7 @@ export {default as OGCVectorTile} from './source/OGCVectorTile';
 export {default as OGCApiFeatures} from './source/OGCApiFeatures';
 export {default as WFS} from './source/WFS';
 export {default as VectorSource} from './source/Vector';
+export {default as GeoParquet, type GeoParquetMetadata, type GeoParquetRowGroup} from './source/GeoParquet';
 export {default as VectorTileSource} from './source/VectorTile';
 export {default as Protomaps} from './source/Protomaps';
 // ArcGIS REST API (ArcGIS Server / ArcGIS Online)
