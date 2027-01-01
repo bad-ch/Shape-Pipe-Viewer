@@ -156,7 +156,7 @@ new VectorSource({
 
 | Method | Description |
 |--------|-------------|
-| `addFeature(s)`, `removeFeature`, `clear` | Edit |
+| `addFeature(s)`, `removeFeature(s)`, `clear` | Edit |
 | `getFeatures`, `getFeatureById`, `hasFeature`, `isEmpty` | Read |
 | `getFeaturesInExtent(extent)` | Features whose bounding box intersects |
 | `forEachFeature`, `forEachFeatureInExtent`, `forEachFeatureIntersectingExtent` | Iterate |
@@ -222,18 +222,63 @@ new VectorLayer({source});
 | `dataProjection` | from the file | Any CRS registered with `registerProj4` |
 | `maxRowGroups` | `16` | Row groups requested per load, nearest to the centre first |
 | `strategy` | `bbox` | |
+| `memoryLimit` | `256` | MiB of features kept, see [below](#geoparquet-memory-limit); `Infinity`: nothing is unloaded |
 | `compressors` | by the codecs of the file | Snappy is built in, ZSTD, GZIP, Brotli and LZ4 come from `hyparquet-compressors` |
 | `headers` | | Request headers |
 
 `getMetadata()` resolves with `rowCount`, `rowGroups` (rows and extent), `geometryColumn`, `dataProjection`, `extent`
-and the `parquet` footer.
+and the `parquet` footer. `getMemoryUsage()` returns the estimated MiB of the loaded features.
 
 How much is downloaded depends on the file. Partial reads need spatially sorted rows, row groups of some thousand rows and
 a bounding box column (GeoParquet 1.1 `covering`, or `bbox.xmin` …) or the geospatial statistics of Parquet. A row group
-without any of these is always loaded, whatever `maxRowGroups` says. A row group is read as a whole, all its features are
-added, and they stay in memory; limit the extents with `strategy` (or the layer with `minZoom`) for large files.
+is read as a whole and all its features are added; limit the extents with `strategy` (or the layer with `minZoom`) for large
+files.
 
-Only WKB encoded geometries are supported, not the GeoArrow encodings.
+#### GeoParquet memory limit
+
+The memory of the features is estimated from their number, vertices and attributes: about 1.2 kB per feature, 72 bytes
+per vertex and 24 bytes or more per attribute. A building footprint with two attributes takes 1.75 kB, so the default of
+256 MiB holds about 150 000 of them.
+
+Above `memoryLimit`, whole row groups are unloaded, those requested the longest time ago first, until the features fit:
+
+* **What is shown stays.** Layers ask for everything they show again after new data has arrived. Only row groups which
+  were not asked for since then are candidates.
+* **After the requests have calmed down** (2 s without one, nothing loading). While they keep coming, as in a long flight,
+  only row groups not asked for in 30 s are unloaded.
+* **No back and forth.** A row group which had to be loaded again within 60 s of being unloaded gets the 30 s grace too.
+
+An unloaded row group is downloaded again when it is requested.
+
+### GeoParquet limitations
+
+Of the memory limit:
+
+* It is a **target, not a ceiling**. If what is requested needs more, it is all kept and a warning is logged once. The
+  limit is also exceeded while data arrives and for the seconds before unloading. Reduce the need with `strategy`,
+  `columns` or the layer's `minZoom`.
+* It is an **estimate** and covers the features only: not the footer of the file (some MB for hundreds of row groups),
+  buffers while a row group is read and decoded, drape textures, or the 3D geometry of a `Vector3DLayer`.
+* Unloading happens only when **new data arrives** over the limit. Moving on to data which is already loaded, or hiding
+  the layer, frees nothing; `refresh()` does.
+* Which row groups are shown is **inferred from the requests**. A row group still in view can be unloaded when a redraw is
+  slow or right after a jump; its features disappear briefly and are downloaded a second time.
+* Unloaded features are **gone**: `removefeature` is dispatched, `Select` drops them from the selection, changes made to
+  them are lost, and a reload creates new objects. Keep ids (`idColumn`), not references. Do not use this source for
+  editing without `memoryLimit: Infinity`.
+* Nothing can be unloaded with the `all` strategy, and row groups without a bounding box always count as needed.
+* Features you add yourself with `addFeature` are neither counted nor unloaded.
+
+Of the source in general:
+
+* Partial reads depend on the layout of the file (above). Without spatial statistics every row group is downloaded,
+  whatever `maxRowGroups` says.
+* A row group is the smallest unit which is read; the page index of Parquet is not used. Files with very large row groups
+  download and decode much more than is shown.
+* Decoding runs on the main thread, so large row groups can make the map stutter while they arrive.
+* Only WKB encoded geometries are supported, not the GeoArrow encodings. A CRS other than longitude / latitude or Web
+  Mercator has to be registered with `registerProj4`.
+* The file is assumed not to change while it is used; `refresh()` reads it again.
 
 ## ArcGIS REST API
 

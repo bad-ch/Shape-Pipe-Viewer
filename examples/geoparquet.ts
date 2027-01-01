@@ -56,6 +56,8 @@ const example: Example = {
             // only these attributes are downloaded, besides the geometry
             columns: ['bf_source', 'area_in_meters'],
             strategy: nearby,
+            // MiB of features kept; beyond it, what was left behind longest ago is unloaded
+            memoryLimit: 256,
             attributions:
               'Buildings © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Microsoft (ODbL), combined by <a href="https://source.coop/vida/google-microsoft-osm-open-buildings">VIDA</a>',
           }),

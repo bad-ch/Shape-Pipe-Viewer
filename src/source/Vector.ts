@@ -176,6 +176,20 @@ export default class VectorSource extends Source {
   removeFeature(feature: Feature): void {
     if (!this.extents_.has(feature)) return;
     this.features_.splice(this.features_.indexOf(feature), 1);
+    this.removeFeatureInternal(feature);
+    this.changed();
+  }
+
+  /** Removes many features at once: one pass over the collection and a single `change` event. */
+  removeFeatures(features: Feature[]): void {
+    const removed = new Set(features.filter((feature) => this.extents_.has(feature)));
+    if (!removed.size) return;
+    this.features_ = this.features_.filter((feature) => !removed.has(feature));
+    for (const feature of removed) this.removeFeatureInternal(feature);
+    this.changed();
+  }
+
+  private removeFeatureInternal(feature: Feature): void {
     this.extents_.delete(feature);
     const id = feature.getId();
     if (id !== undefined && this.ids_.get(id) === feature) this.ids_.delete(id);
@@ -186,7 +200,6 @@ export default class VectorSource extends Source {
     }
     this.featureListeners_.delete(feature);
     this.dispatchEvent(new VectorSourceEvent('removefeature', feature));
-    this.changed();
   }
 
   /** Removes all features (loaded extents are kept, use `refresh()` to reload). */

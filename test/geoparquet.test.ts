@@ -1,5 +1,5 @@
 import {parquetWriteBuffer} from 'hyparquet-writer';
-import {afterEach, describe, expect, it, vi} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import GeoJSON from '../src/format/GeoJSON';
 import GeoParquet from '../src/source/GeoParquet';
 import {fromLonLat, get as getProjection, transformExtent} from '../src/proj';
@@ -135,6 +135,124 @@ describe('GeoParquet source', () => {
     await source.loadFeatures(around(7), 1, PROJECTION);
     expect(ranges.length).toBe(2 * requests);
     expect(source.getFeatures()).toHaveLength(ROWS);
+  });
+
+  describe('memory limit', () => {
+    // a row group of the sample is estimated at 2.4 MiB: two fit into 5 MiB, the third does not
+    const load = (source: GeoParquet, lon: number) => source.loadFeatures(around(lon), 1, PROJECTION);
+    const longitudes = (source: GeoParquet) => [...new Set(source.getFeatures().map((f) => 7 + Math.floor(f.get('number') / ROWS)))].sort((a, b) => a - b);
+    const create = (options: Partial<ConstructorParameters<typeof GeoParquet>[0]> = {}) => new GeoParquet({file: sample(), memoryLimit: 5, ...options});
+
+    beforeEach(() => {
+      vi.useFakeTimers({toFake: ['setTimeout', 'clearTimeout', 'Date']});
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('unloads the least recently requested row group and loads it again on demand', async () => {
+      const source = create();
+      await load(source, 7);
+      await load(source, 8);
+      await load(source, 7);
+      expect(source.getMemoryUsage()).toBeGreaterThan(4);
+      vi.advanceTimersByTime(3000);
+      await load(source, 9);
+      vi.advanceTimersByTime(2000);
+      expect(longitudes(source)).toEqual([7, 9]);
+      expect(source.getMemoryUsage()).toBeLessThan(5);
+      expect(source.getFeatureById(ROWS)).toBeNull();
+
+      vi.advanceTimersByTime(3000);
+      await load(source, 8);
+      vi.advanceTimersByTime(2000);
+      expect(longitudes(source)).toEqual([8, 9]);
+    });
+
+    it('waits for the requests to calm down before it unloads anything', async () => {
+      const source = create();
+      await load(source, 7);
+      await load(source, 8);
+      await load(source, 9);
+      vi.advanceTimersByTime(1500);
+      await load(source, 9);
+      vi.advanceTimersByTime(1500);
+      expect(longitudes(source)).toEqual([7, 8, 9]);
+      vi.advanceTimersByTime(2000);
+      expect(longitudes(source)).toEqual([8, 9]);
+    });
+
+    it('unloads what was left behind long ago while requests keep coming', async () => {
+      const source = create();
+      await load(source, 7);
+      await load(source, 8);
+      await load(source, 9);
+      for (let second = 0; second < 35; second++) {
+        vi.advanceTimersByTime(1000);
+        await load(source, 9);
+      }
+      expect(longitudes(source)).toEqual([8, 9]);
+    });
+
+    it('is more careful with a row group which had to be loaded again', async () => {
+      const source = create();
+      const settle = async (...lons: number[]) => {
+        for (const lon of lons) await load(source, lon);
+        vi.advanceTimersByTime(2000);
+      };
+      await settle(7, 8, 9); // unloads 7
+      await settle(7); // unloads 8
+      await settle(10); // 7 was requested before 9, but is not given up so soon again
+      expect(longitudes(source)).toEqual([7, 10]);
+      vi.advanceTimersByTime(30000);
+      expect(longitudes(source)).toEqual([7, 10]);
+    });
+
+    it('keeps what is still requested, even beyond the limit', async () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const source = create();
+      const view = () => Promise.all([7, 8, 9].map((lon) => load(source, lon)));
+      await view();
+      const changes = vi.fn();
+      source.on('change', changes);
+      await view(); // the redraw of a layer
+      vi.advanceTimersByTime(10000);
+      await view();
+      vi.advanceTimersByTime(10000);
+      expect(longitudes(source)).toEqual([7, 8, 9]);
+      expect(changes).not.toHaveBeenCalled();
+      expect(warn).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not keep data for extents which the strategy leaves out', async () => {
+      const source = create({strategy: (extent) => (extent[2] - extent[0] < 10000 ? [extent] : [])});
+      await load(source, 7);
+      await load(source, 8);
+      vi.advanceTimersByTime(3000);
+      await source.loadFeatures(transformExtent([6, 46, 11, 48], 'EPSG:4326', PROJECTION), 1, PROJECTION);
+      await load(source, 9);
+      vi.advanceTimersByTime(2000);
+      expect(longitudes(source)).toEqual([8, 9]);
+    });
+
+    it('can be switched off', async () => {
+      const source = create({memoryLimit: Infinity});
+      for (const lon of [7, 8, 9, 10]) {
+        await load(source, lon);
+        vi.advanceTimersByTime(3000);
+      }
+      expect(longitudes(source)).toEqual([7, 8, 9, 10]);
+    });
+
+    it('starts over after \`clear()\` and \`refresh()\`', async () => {
+      const source = create();
+      await load(source, 7);
+      source.clear();
+      expect(source.getMemoryUsage()).toBe(0);
+      source.refresh();
+      await load(source, 7);
+      expect(longitudes(source)).toEqual([7]);
+    });
   });
 
   it('reports an unknown projection and an unsupported encoding', async () => {
