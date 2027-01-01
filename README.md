@@ -40,8 +40,9 @@ Live: <https://bad-ch.github.io/Shape-Pipe-Viewer/> (a few examples need the dev
 | Lights | `AmbientLight`, `DirectionalLight` (azimuth/elevation), `HemisphereLight`, `SunLight` (date + location); `Map#addLight` |
 | Terrain | `TerrainLayer` (`gridSize`, `maxScreenSpaceError`, `drapeSize`, `minDrapeZoom`, `wireframe`, `prefetchLevels`, `maxConcurrentLoads`), `Map#getElevation`, `Map#getCoordinateFromPixel3D`, `Map#setExaggeration` |
 | DTM sources | `DTMGeoTIFF`, `DTMCOG` (blocks decoded in a worker `pool`, kept in a `decodedCacheSize` MiB cache), `DTMGeoTIFFTile` (raster tiles of GeoTIFF; `reuseAncestors` samples deep terrain tiles from coarser data tiles), `DTMEsriAsciiGrid`, `DTMRaster`, `DTMFlat`, `DTMSwissALTI3D` (swisstopo km² COGs found via STAC, with a `fallback` DTM) |
-| 2D on DTM | `TileLayer`, `ImageLayer`, `VectorLayer`, `VectorTileLayer` with XYZ, OSM, TileWMS, ImageWMS, WMTS, OGCMap, OGCMapTile, COG (aerial photos and satellite images), WFS, OGCApiFeatures, OGCVectorTile, Protomaps (PMTiles), VectorSource |
+| 2D on DTM | `TileLayer`, `ImageLayer`, `VectorLayer`, `VectorTileLayer` with XYZ, OSM, TileWMS, ImageWMS, WMTS, OGCMap, OGCMapTile, COG (aerial photos and satellite images), ImageArcGISRest, TileArcGISRest, ArcGISFeatures, WFS, OGCApiFeatures, OGCVectorTile, Protomaps (PMTiles), VectorSource |
 | Vector formats | `GeoJSON`, `JSONFG` (OGC JSON-FG: circular arcs, compound curves, prisms, polyhedra), `GML` (2, 3.1 and 3.2: WFS responses, curves, solids), `KML` (with its styles), `GPX`, `WKT` (read and write) and `MVT` (read), as `format` of a vector (tile) source ([details](doc/vector-data.md#formats)) |
+| ArcGIS REST | Map and image services (`ImageArcGISRest`, `TileArcGISRest`, also cached tiles) and feature services (`ArcGISFeatures`, drawn with the symbology of the service) of ArcGIS Server and ArcGIS Online, with their legend graphics in the `Legend` control ([details](doc/sources.md#arcgis-rest-api)) |
 | Editing | `Draw`, `Modify`, `Select` and `Snap` interactions for draped and 3D vector layers, with sketches as three.js geometry ([details](doc/interactions-and-controls.md#drawing-and-editing-features)) |
 | 3D vectors | `Vector3DLayer`: features as three.js geometry instead of draped (`altitudeMode` absolute / relativeToGround / clampToGround, `extrude` for polygons, screen sized points, px wide lines); `FontIcon` style: symbol font icons standing on the ground with x/y/z rotation |
 | 3D models | `ModelLayer` (any three.js object) and the `TranslateModel` interaction; models and `Vector3DLayer` polygons push the terrain away (`excavate: 'pit' \| 'tunnel' \| false`, `TerrainLayer#addExcavation`) |
@@ -70,7 +71,7 @@ Every example has a layer switcher ([`examples/layer-switcher.ts`](./examples/la
 and, next to the zoom buttons, buttons which cut a box out of the map to show cross-sections and show what can be seen
 from a point.
 `examples/registry.ts` lists them (DTM formats, XYZ, WMS tiled/image, WMTS, OGC API Maps/Map Tiles/Features/Vector Tiles,
-Protomaps (PMTiles), WFS, a 2D mode map with WFS 1.1.0, GeoJSON vector, 3D GeoJSON vector, KML, GPX, WKT, GML, JSON-FG, OGC 3D Tiles, IFC, COLLADA, line of sight).
+Protomaps (PMTiles), WFS, ArcGIS map and feature services, a 2D mode map with WFS 1.1.0, GeoJSON vector, 3D GeoJSON vector, KML, GPX, WKT, GML, JSON-FG, OGC 3D Tiles, IFC, COLLADA, line of sight).
 `format-kml`, `format-gpx` and `format-wkt` load a file of that format, open your own and save the features as KML, GPX,
 WKT or GeoJSON ([details](doc/vector-data.md#kml-gpx-and-wkt)).
 `draw`, `select-modify` and `draw-3d` show the `Draw`, `Select`, `Modify` and `Snap` interactions.
@@ -78,6 +79,9 @@ WKT or GeoJSON ([details](doc/vector-data.md#kml-gpx-and-wkt)).
 ([details](doc/vector-data.md#gml)).
 `format-jsonfg` shows one feature of every JSON-FG geometry type, curves and solids included
 ([details](doc/vector-data.md#json-fg)).
+`source-arcgis-map`, `source-arcgis-map-tiled` and `source-arcgis-map-cached` show ArcGIS map services, `source-arcgis-features`
+and `source-arcgis-features-classes` feature services with their symbology and legend
+([details](doc/sources.md#arcgis-rest-api)).
 `line-of-sight` shows the analysis in a small village with a hill and a ridge, mixing terrain, a draped 2D layer, 3D
 vectors, models, COLLADA and IFC.
 `ifc` shows a building information model with the metadata of the clicked element; open your own `.ifc` file in it.

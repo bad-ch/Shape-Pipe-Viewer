@@ -197,6 +197,63 @@ new OGCApiFeatures({url: 'https://host/collections/buildings', limit: 500, maxPa
 
 Options: `url`, `limit`, `maxPages` (default 10), `strategy` (default `bbox`), `crs`, `bboxCrs`, `datetime`, `filter`, `filterLang`, `params`.
 
+## ArcGIS REST API
+
+Map, image and feature services of ArcGIS Server and ArcGIS Online. The sources of map services follow OpenLayers (`ImageArcGISRest`, `TileArcGISRest`); all three read the legend graphics from the service metadata (`getLegend()`), which the [`Legend` control](interactions-and-controls.md#controls) shows. Examples: [`examples/arcgis.ts`](../examples/arcgis.ts).
+
+```ts
+import {ArcGISFeatures, ImageArcGISRest, ImageLayer, Legend, TileArcGISRest, TileLayer, VectorLayer} from 'shape-pipe-viewer';
+
+const MAP = 'https://host/arcgis/rest/services/name/MapServer';
+
+// map service: one image per request, or tiles
+new ImageLayer({source: new ImageArcGISRest({url: MAP, params: {LAYERS: 'show:0,2'}})});
+new TileLayer({source: new TileArcGISRest({url: MAP})});
+new TileLayer({source: new TileArcGISRest({url: MAP, cached: true, maxZoom: 16})}); // prerendered tiles
+
+// feature service (or a queryable layer of a map service), drawn with the symbology of the service
+const source = new ArcGISFeatures({url: 'https://host/arcgis/rest/services/name/FeatureServer/0'});
+new VectorLayer({source, style: source.getStyleFunction()});
+
+map.addControl(new Legend());
+```
+
+A secured service takes a token in `params: {token}`, which is sent with every request. The services have to allow CORS when they are another origin. Errors which a service reports are thrown as `ArcGISError` (`code`, `details`).
+
+### ImageArcGISRest and TileArcGISRest
+
+`url` is a `.../MapServer` or `.../ImageServer`. `params` are parameters of the [export](https://developers.arcgis.com/rest/services-reference/enterprise/export-map/) request: `LAYERS` (`show:`, `hide:`, `include:`, `exclude:` and layer ids), `layerDefs`, `time`, `FORMAT` (default `PNG32`), `TRANSPARENT` (default `true`), `token`. `updateParams(params)` changes them.
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `hidpi` | `true` | More pixels and a higher `DPI` on high density screens |
+| `ratio` | `1` | `ImageArcGISRest`: requested extent relative to the drawn one |
+| `cached` | `false` | `TileArcGISRest`: load `tile/{z}/{y}/{x}` of a cached service; `LAYERS` has no effect on these tiles |
+| `maxZoom` | `19` | Deepest level of the cache |
+
+`cached` expects the Web Mercator tiling scheme of ArcGIS Online. Give `projection` and `tileGrid` for another one.
+
+### ArcGISFeatures
+
+A vector source which [queries](https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service-layer/) a layer for the extent in view, in the projection of the map, and follows the pages of the service.
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `url` | | Layer URL, ending in its number (required) |
+| `where` | `'1=1'` | SQL filter |
+| `outFields` | all | Attributes; the object id and the fields of the renderer are always loaded |
+| `params` | | Extra query parameters, `token` |
+| `strategy` | `bbox` | |
+| `pageSize` | `maxRecordCount` of the service | Features per request |
+| `maxPages` | `10` | Requests per extent |
+| `headers`, `retryDelay` | | As for `VectorSource` |
+
+`getMetadata()` resolves with the description of the layer; without `attributions` its `copyrightText` is shown.
+
+`getStyleFunction()` draws the renderer of the layer: `simple`, `uniqueValue` and `classBreaks`, with simple marker, line and fill symbols, picture markers and picture fills, and the transparency of the layer. Not applied: labels, text and CIM symbols, Arcade expressions, visual variables (e.g. size by value) and the scale range of the layer. Any other style can be used instead; `createArcGISStyle(drawingInfo)` builds the function from a renderer of your own.
+
+Esri JSON alone is read by the [`EsriJSON` format](vector-data.md#esri-json).
+
 ## Vector tile sources
 
 ```ts

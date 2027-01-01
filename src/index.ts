@@ -59,6 +59,14 @@ export {default as WFS} from './source/WFS';
 export {default as VectorSource} from './source/Vector';
 export {default as VectorTileSource} from './source/VectorTile';
 export {default as Protomaps} from './source/Protomaps';
+// ArcGIS REST API (ArcGIS Server / ArcGIS Online)
+export {default as ImageArcGISRest} from './source/ImageArcGISRest';
+export {default as TileArcGISRest} from './source/TileArcGISRest';
+export {default as ArcGISFeatures, type ArcGISLayerInfo} from './source/ArcGISFeatures';
+export {ArcGISError} from './source/arcgis';
+export {default as EsriJSON, type EsriJSONOptions} from './format/EsriJSON';
+export {createArcGISStyle, arcgisLegendEntries, type ArcGISDrawingInfo, type ArcGISRenderer, type ArcGISSymbol} from './style/arcgis';
+export type {LegendEntry, LegendGroup, LegendSource} from './source/legend';
 export {default as COG} from './source/COG';
 export {default as WMTSCapabilities} from './format/WMTSCapabilities';
 export {default as GeoJSON} from './format/GeoJSON';
@@ -93,6 +101,7 @@ export type {ColladaAsset, ColladaSite} from './source/Collada';
 // styles and geometries
 export {default as Style, Fill, Stroke, CircleStyle} from './style/Style';
 export {default as FontIcon, type FontIconOptions} from './style/FontIcon';
+export {default as Icon, type IconOptions} from './style/Icon';
 export {Point, MultiPoint, LineString, MultiLineString, Polygon, MultiPolygon, GeometryCollection} from './geom/geometries';
 
 export {CircularString, CompoundCurve, CurvePolygon, MultiCurve, MultiSurface, linearizeArcs} from './geom/curves';
@@ -133,4 +142,5 @@ export {default as Rotate} from './control/Rotate';
 export {default as Attribution} from './control/Attribution';
 export {default as MousePosition} from './control/MousePosition';
 export {default as ScaleLine} from './control/ScaleLine';
+export {default as Legend, type LegendOptions} from './control/Legend';
 export {defaults as defaultControls} from './control/defaults';

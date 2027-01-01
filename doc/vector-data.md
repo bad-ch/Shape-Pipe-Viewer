@@ -99,6 +99,16 @@ const text = format.writeFeatures(features, {featureProjection: 'EPSG:3857', dat
 
 Methods: `readFeatures`, `readFeature`, `readGeometry`, `writeFeatures`, `writeFeaturesObject`, `writeFeatureObject`, `writeGeometryObject`. Options: `dataProjection`, `featureProjection`, `geometryName`, `extractGeometryName`.
 
+### Esri JSON
+
+The feature format of the ArcGIS REST API, read only. [`ArcGISFeatures`](sources.md#arcgisfeatures) uses it; for a file or an own request:
+
+```ts
+const features = new EsriJSON().readFeatures(queryResponse, {featureProjection: 'EPSG:3857'});
+```
+
+The projection is taken from the `spatialReference` of the data. Rings are sorted into polygons and holes by their orientation; measures (m) are dropped. The option `idField` names the attribute which becomes the feature id (default: `objectIdFieldName` of the response).
+
 ### JSON-FG
 
 [OGC Features and Geometries JSON](https://docs.ogc.org/is/21-045r1/21-045r1.html) 1.0 extends GeoJSON: the member `place`

@@ -139,6 +139,7 @@ From `shape-pipe-viewer/events/condition`: `always`, `never`, `singleClick`, `cl
 | `Rotate` | Compass, resets rotation and tilt | `duration`, `label`, `tipLabel`, `autoHide` |
 | `Attribution` | Source attributions | `label` |
 | `MousePosition` | Pointer coordinate | `coordinateFormat`, `projection`, `placeholder`, `showElevation` (true) |
+| `Legend` | Legend graphics of the visible layers whose source has `getLegend()` (the [ArcGIS sources](sources.md#arcgis-rest-api)) | `label`, `collapsed` |
 | `ScaleLine` | Scale bar | `units` (`'metric'`, `'imperial'`), `minWidth`, `maxWidth` |
 | `CutBoxControl` | Cuts a box out of the map and shows cross-sections, see [cut box](3d-content.md#cut-box) | `box`, `enabled`, `tipLabel` |
 | `LineOfSightControl` | An eye on the map and what it sees, see [line of sight](3d-content.md#line-of-sight) | `lineOfSight`, `enabled`, `maxRange`, `tipLabel` |

@@ -6,11 +6,11 @@
 |-------|---------|--------|
 | `TileLayer` | XYZ, OSM, TileWMS, WMTS, OGCMapTile, COG | yes |
 | `ImageLayer` | ImageWMS, OGCMap | yes |
-| `VectorLayer` | VectorSource, WFS, OGCApiFeatures | yes |
+| `VectorLayer` | VectorSource, WFS, OGCApiFeatures, ArcGISFeatures | yes |
 | `VectorTileLayer` | VectorTileSource, OGCVectorTile, Protomaps | yes |
 | `LayerGroup` | (other layers) | |
 | `TerrainLayer` | DTM sources | scene |
-| `Vector3DLayer` | VectorSource, WFS, OGCApiFeatures | scene |
+| `Vector3DLayer` | VectorSource, WFS, OGCApiFeatures, ArcGISFeatures | scene |
 | `Tiles3DLayer` | OGC3DTiles | scene |
 
 ## Common options and methods

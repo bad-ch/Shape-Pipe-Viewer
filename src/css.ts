@@ -15,6 +15,17 @@ export const CSS = `
 .spv-attribution ul{margin:0;padding:0 .5em;list-style:none;font-size:10px}
 .spv-attribution li{display:inline;list-style:none}
 .spv-attribution li:not(:last-child):after{content:" "}
+.spv-legend{right:.5em;bottom:2.8em;display:flex;flex-direction:column;max-width:min(18em,calc(100% - 1em));max-height:45%;background:rgba(255,255,255,.92);color:#222;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.spv-legend:hover{background:rgba(255,255,255,.95)}
+.spv-legend.spv-control button{width:auto;height:auto;align-self:flex-end;padding:3px 8px;line-height:1.2}
+.spv-legend-body{overflow:auto;min-height:0;padding:0 6px 2px;user-select:text}
+.spv-legend-body[hidden]{display:none}
+.spv-legend-body h4{margin:6px 0 3px;font-size:12px}
+.spv-legend-body h5{margin:5px 0 2px;font-size:11px;font-weight:600;color:#555}
+.spv-legend-body ul{margin:0;padding:0;list-style:none}
+.spv-legend-body li{display:flex;align-items:center;gap:6px;margin:1px 0}
+.spv-legend-body img{flex:none;min-width:20px;object-fit:contain}
+.spv-legend-status{margin:3px 0;color:#777}
 .spv-scale-line{left:8px;bottom:8px;background:rgba(0,60,136,.3);padding:2px}
 .spv-scale-line-inner{border:1px solid #eee;border-top:none;color:#eee;font-size:10px;text-align:center;margin:1px;will-change:contents,width;transition:all .25s}
 .spv-mouse-position{top:.5em;right:4em;background:rgba(255,255,255,.7);padding:2px 6px;color:#222;font-family:monospace}
