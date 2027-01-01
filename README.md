@@ -8,6 +8,8 @@ architecture, the compatibility matrix and the implementation progress.
 
 Live: <https://bad-ch.github.io/Shape-Pipe-Viewer/> (a few examples need the dev server and run only locally).
 
+## Install and how to start
+
 ```sh
 npm install shape-pipe-viewer
 ```
