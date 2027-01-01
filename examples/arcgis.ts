@@ -3,13 +3,14 @@
 import type SpvMap from 'spv/Map';
 import Legend from 'spv/control/Legend';
 import ImageLayer from 'spv/layer/Image';
+import TerrainLayer from 'spv/layer/Terrain';
 import TileLayer from 'spv/layer/Tile';
 import VectorLayer from 'spv/layer/Vector';
 import ArcGISFeatures from 'spv/source/ArcGISFeatures';
 import ImageArcGISRest from 'spv/source/ImageArcGISRest';
 import TileArcGISRest from 'spv/source/TileArcGISRest';
 import XYZ from 'spv/source/XYZ';
-import {createMap, type CreateMapOptions, type Example} from './common';
+import {awsTerrainTiles, createMap, type CreateMapOptions, type Example} from './common';
 
 const GROUP = 'ArcGIS REST (ArcGIS Server / ArcGIS Online)';
 
@@ -133,6 +134,8 @@ export const arcgis: Example[] = [
         zoom: 6.5,
         tiltDeg: 20,
         osm: true,
+        // drapes the coarsest terrain tiles too (no `minDrapeZoom`), so that the map stays when zoomed out
+        terrain: new TerrainLayer({source: awsTerrainTiles(), properties: {title: 'Terrain'}}),
         layers: [featureLayer('Wildfire incidents', WILDFIRES)],
       }),
   },
