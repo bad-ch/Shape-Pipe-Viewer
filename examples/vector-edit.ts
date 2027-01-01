@@ -37,7 +37,7 @@ import {
 import {dtmHeights, measure} from './vector-edit-measure';
 import {EditPanel, featureLabel, type Tool} from './vector-edit-panel';
 
-const SAMPLE_URL = '/examples/data/edit-sample.geojson';
+const SAMPLE_URL = new URL('./data/edit-sample.geojson', import.meta.url).href;
 
 /** Handles drawn at most; the others of a very detailed feature appear when zooming in. */
 const MAX_HANDLES = 800;

@@ -236,7 +236,7 @@ const example: Example = {
     'EPSG:2056 vector data on swissALTI3D: the line and the polygons are draped, the point icons (Material Symbols) are not – they stand on the ground and can be rotated about x, y and z – Lauterbrunnen.',
   create: async (target) => {
     registerLV95();
-    const [response] = await Promise.all([fetch('/examples/data/lv95-icons.geojson'), loadSymbolFont().catch((e) => console.warn(e))]);
+    const [response] = await Promise.all([fetch(new URL('./data/lv95-icons.geojson', import.meta.url).href), loadSymbolFont().catch((e) => console.warn(e))]);
     if (!response.ok) throw new Error(`sample data: ${response.status}`);
     // LV95 in, the projection of the view (Web Mercator) out
     const features = new GeoJSON({dataProjection: 'EPSG:2056'}).readFeatures(await response.json(), {featureProjection: 'EPSG:3857'});

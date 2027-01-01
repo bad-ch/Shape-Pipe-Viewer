@@ -108,14 +108,14 @@ const dtm: Example[] = [
     group: 'DTM formats (with OSM drape)',
     title: 'DTM: single GeoTIFF',
     description: 'DTMGeoTIFF – one local GeoTIFF file (EPSG:3857, 512×512, nodata) – Colorado Front Range.',
-    create: (t) => createMap(t, {center: [-105.3, 39.9], zoom: 10, headingDeg: 0, osm: true, dtm: new DTMGeoTIFF({url: '/examples/data/colorado.tif'})}),
+    create: (t) => createMap(t, {center: [-105.3, 39.9], zoom: 10, headingDeg: 0, osm: true, dtm: new DTMGeoTIFF({url: new URL('./data/colorado.tif', import.meta.url).href})}),
   },
   {
     id: 'dtm-esri-ascii',
     group: 'DTM formats (with OSM drape)',
     title: 'DTM: ESRI ASCII Grid',
     description: 'DTMEsriAsciiGrid – a plain-text .asc grid (ncols/nrows/xllcorner/cellsize/NODATA_value) in EPSG:3857.',
-    create: (t) => createMap(t, {center: [-105.3, 39.9], zoom: 10, headingDeg: 0, osm: true, dtm: new DTMEsriAsciiGrid({url: '/examples/data/colorado.asc', projection: 'EPSG:3857'})}),
+    create: (t) => createMap(t, {center: [-105.3, 39.9], zoom: 10, headingDeg: 0, osm: true, dtm: new DTMEsriAsciiGrid({url: new URL('./data/colorado.asc', import.meta.url).href, projection: 'EPSG:3857'})}),
   },
 ];
 
@@ -439,7 +439,7 @@ const vector: Example[] = [
         layers: [
           new VectorTileLayer({
             properties: {title: 'Protomaps basemap'},
-            source: new Protomaps({url: '/examples/data/sample-protomaps.pmtiles', format: new MVT({layers: PROTOMAPS_LAYERS})}),
+            source: new Protomaps({url: new URL('./data/sample-protomaps.pmtiles', import.meta.url).href, format: new MVT({layers: PROTOMAPS_LAYERS})}),
             style: protomapsStyle,
           }),
         ],
@@ -557,4 +557,9 @@ const vector3d: Example[] = [
   },
 ];
 
-export const examples: Example[] = [...dtm, ...raster, ...vector, ...vector3d, wfs2d, vectorIcons, ...vectorFormats, gml, jsonfg, ...tiles3d, tiles3dSwitzerland, wfsSelect, draw, selectModify, draw3d, vectorEdit, elevationClick, excavation, tunnelXray, ...ifc, collada, lineOfSight];
+/** Need the dev server (its proxy or the mock OGC API), so the static build (GitHub Pages) leaves them out. */
+const DEV_SERVER_ONLY = ['dtm-cog', 'source-ogcapi-maps', 'source-ogcapi-map-tiles', 'source-ogcapi-vector-tiles-swisstopo'];
+
+const all: Example[] = [...dtm, ...raster, ...vector, ...vector3d, wfs2d, vectorIcons, ...vectorFormats, gml, jsonfg, ...tiles3d, tiles3dSwitzerland, wfsSelect, draw, selectModify, draw3d, vectorEdit, elevationClick, excavation, tunnelXray, ...ifc, collada, lineOfSight];
+
+export const examples = import.meta.env.PROD ? all.filter((e) => !DEV_SERVER_ONLY.includes(e.id)) : all;

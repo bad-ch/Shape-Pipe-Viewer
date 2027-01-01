@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import SpvMap, {type MapMode} from 'spv/Map';
 import View from 'spv/View';
 import {fromLonLat} from 'spv/proj';
@@ -54,10 +55,11 @@ export type CreateMapOptions = {
 /** Sharp up to 1.3 × the camera distance to the view centre, fully hazy at twice that (independent of the zoom). */
 export const DEFAULT_HAZE: HazeOptions = {distance: 1.3, units: 'view'};
 
-/** Worldwide elevation as GeoTIFF raster tiles (Mapzen/AWS Terrain Tiles, EPSG:3857, 512 px, proxied by the dev server). */
+/** Worldwide elevation as GeoTIFF raster tiles (Mapzen/AWS Terrain Tiles, EPSG:3857, 512 px, proxied when run by the dev server). */
 export function awsTerrainTiles(): DTMGeoTIFFTile {
   return new DTMGeoTIFFTile({
-    url: '/proxy/dem/{z}/{x}/{y}.tif',
+    // the proxy of the dev server re-uses connections; a static build reads the bucket directly (it allows CORS)
+    url: `${import.meta.env.DEV ? '/proxy/dem' : 'https://s3.amazonaws.com/elevation-tiles-prod/geotiff'}/{z}/{x}/{y}.tif`,
     projection: 'EPSG:3857',
     tileSize: 512,
     maxZoom: 13,

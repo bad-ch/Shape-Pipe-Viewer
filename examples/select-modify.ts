@@ -14,7 +14,7 @@ import {createMap, type Example} from './common';
 import {onKeys, Toolbar} from './interaction-toolbar';
 import {readGeoJSON} from './vector-edit-geometry';
 
-const SAMPLE_URL = '/examples/data/edit-sample.geojson';
+const SAMPLE_URL = new URL('./data/edit-sample.geojson', import.meta.url).href;
 
 const style = new Style({
   fill: new Fill({color: 'rgba(230,60,60,0.25)'}),

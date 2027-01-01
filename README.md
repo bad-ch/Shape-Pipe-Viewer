@@ -52,6 +52,8 @@ right/middle drag or Alt+Shift+drag = rotate & tilt, pinch/twist on touch, arrow
 
 ## Examples (one per source type, each combined with a DTM)
 
+Live: <https://bad-ch.github.io/Shape-Pipe-Viewer/> (a few examples need the dev server and run only locally).
+
 ```
 npm install
 npm run dev          # http://localhost:5173/examples/index.html
