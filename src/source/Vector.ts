@@ -48,6 +48,11 @@ export type Options = SourceOptions & {
   headers?: Record<string, string>;
   /** A failed extent is not requested again for this many ms (default 30000). */
   retryDelay?: number;
+  /**
+   * `true`: a draped layer does not wait for the features being loaded. It draws those it has and is drawn again as
+   * more arrive, so that a slow load holds back neither the features nor the layers below (default `false`).
+   */
+  progressive?: boolean;
 };
 
 /** Creates a loader that fetches `url` and parses the response with `format`. */
@@ -87,10 +92,12 @@ export default class VectorSource extends Source {
   private format_: FeatureFormat | undefined;
   private headers_: Record<string, string> | undefined;
   readonly overlaps: boolean;
+  readonly progressive: boolean;
 
   constructor(options: Options = {}) {
     super({attributions: options.attributions, projection: undefined, wrapX: options.wrapX, interpolate: options.interpolate});
     this.overlaps = options.overlaps === undefined ? true : options.overlaps;
+    this.progressive = options.progressive ?? false;
     this.retryDelay_ = options.retryDelay ?? 30000;
     this.strategy_ = options.strategy !== undefined ? options.strategy : all;
     this.format_ = options.format;

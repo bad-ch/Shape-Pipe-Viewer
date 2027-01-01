@@ -73,6 +73,9 @@ type Group = {
   reloaded: boolean;
 };
 
+/** Bytes of the first request for the footer (hyparquet: 512 KiB); a larger footer takes a second one. */
+const FOOTER_FETCH = 1 << 20;
+
 // times in ms for `memoryLimit`
 /** Without a request for this long, the layers have asked again for all they show. */
 const SETTLE = 2000;
@@ -95,7 +98,8 @@ const VALUE_BYTES = 24;
  * `spv/source/GeoParquet` – features of a GeoParquet file, read partially: the footer once, then only the row groups
  * whose bounding box meets the requested extent. That works well for files which are spatially sorted, have row groups
  * of some thousand rows and a bounding box column (GeoParquet 1.1 `covering`) or geospatial statistics. A row group is
- * loaded as a whole and unloaded as a whole when the features exceed `memoryLimit`.
+ * loaded as a whole and unloaded as a whole when the features exceed `memoryLimit`. The features of each row group are
+ * shown as soon as it has arrived (`progressive`); `getMetadata()` reads the footer ahead of the first load.
  *
  * Which row groups are still needed is told by the requests: layers ask for everything they show again after features
  * have been added. A row group which was not asked for since then is not shown, and of those the least recently
@@ -129,7 +133,7 @@ export default class GeoParquet extends VectorSource {
   private warned_ = false;
 
   constructor(options: Options) {
-    super({...options, url: undefined, strategy: options.strategy ?? bboxStrategy});
+    super({...options, url: undefined, strategy: options.strategy ?? bboxStrategy, progressive: options.progressive ?? true});
     if (!options.url && !options.file) throw new Error('GeoParquet needs a `url` or a `file`');
     this.fileUrl_ = options.url;
     this.file_ = options.file;
@@ -269,7 +273,8 @@ export default class GeoParquet extends VectorSource {
 
   private async read_(): Promise<Opened> {
     const file = this.file_ ?? (await asyncBufferFromUrl({url: this.fileUrl_!, requestInit: {headers: this.requestHeaders_}}));
-    const parquet = await parquetMetadataAsync(file);
+    // the footer of a file with hundreds of row groups is about 1 MiB: fetch it in one request instead of two
+    const parquet = await parquetMetadataAsync(file, {initialFetchSize: FOOTER_FETCH});
     const json = parquet.key_value_metadata?.find((entry) => entry.key === 'geo')?.value;
     const geo = json ? JSON.parse(json) : undefined;
 

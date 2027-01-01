@@ -32,8 +32,20 @@ const example: Example = {
   title: 'GeoParquet (partial HTTP reads)',
   description:
     'VectorLayer + GeoParquet: the building footprints of Switzerland (one file of 383 MB) read with HTTP range requests – only the footer and the row groups whose bounding box meets the view. Orange: OpenStreetMap, blue: Microsoft; zoom in to see them – Lucerne.',
-  create: (t) =>
-    createMap(t, {
+  create: (t) => {
+    const buildings = new GeoParquet({
+      url: BUILDINGS,
+      // only these attributes are downloaded, besides the geometry
+      columns: ['bf_source', 'area_in_meters'],
+      strategy: nearby,
+      // MiB of features kept; beyond it, what was left behind longest ago is unloaded
+      memoryLimit: 256,
+      attributions:
+        'Buildings © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Microsoft (ODbL), combined by <a href="https://source.coop/vida/google-microsoft-osm-open-buildings">VIDA</a>',
+    });
+    // read the footer (1 MiB) while the terrain is still loading; a failure is reported by the first load
+    buildings.getMetadata().catch(() => {});
+    return createMap(t, {
       center: [8.3065, 47.052],
       zoom: 16.5,
       headingDeg: 20,
@@ -51,21 +63,13 @@ const example: Example = {
         }),
         new VectorLayer({
           properties: {title: 'Buildings (GeoParquet)'},
-          source: new GeoParquet({
-            url: BUILDINGS,
-            // only these attributes are downloaded, besides the geometry
-            columns: ['bf_source', 'area_in_meters'],
-            strategy: nearby,
-            // MiB of features kept; beyond it, what was left behind longest ago is unloaded
-            memoryLimit: 256,
-            attributions:
-              'Buildings © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Microsoft (ODbL), combined by <a href="https://source.coop/vida/google-microsoft-osm-open-buildings">VIDA</a>',
-          }),
+          source: buildings,
           renderBuffer: 10,
           style: (feature: any) => (feature.get('bf_source') === 'osm' ? OSM_BUILDING : MICROSOFT_BUILDING),
         }),
       ],
-    }),
+    });
+  },
 };
 
 export default example;

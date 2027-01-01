@@ -85,7 +85,10 @@ export default class VectorLayer<S extends VectorSource = VectorSource> extends 
     const loadExtent = buffer(extent, this.renderBuffer_ * resolution);
     // sources load fixed grid cells around the extent so that neighbouring drape tiles share the requests
     const res = resolution * pixelRatio;
-    await abortable(Promise.all(snapCells(loadExtent).map((cell) => source.loadFeatures(cell, res, projection))), signal);
+    const loading = Promise.all(snapCells(loadExtent).map((cell) => source.loadFeatures(cell, res, projection)));
+    // a progressive source reports new features with `change`, upon which the layer is drawn again
+    if (source.progressive) void loading;
+    else await abortable(loading, signal);
     throwIfAborted(signal);
     const features = source.getFeaturesInExtent(loadExtent);
     if (!features.length) return;

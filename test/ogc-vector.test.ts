@@ -176,6 +176,19 @@ describe('VectorLayer', () => {
     expect(calls.find((c) => c[0] === 'arc')!.slice(1, 4)).toEqual([50, 50, 4]);
   });
 
+  it('does not wait for a progressive source', async () => {
+    const finish: Array<() => void> = [];
+    const source = new VectorSource({progressive: true, features: [pt(1, 50, 50)], loader(_e, _r, _p, success) {
+      finish.push(() => success([]));
+    }});
+    const layer = new VectorLayer({source, style: new Style({image: new CircleStyle({radius: 4, fill: new Fill({color: 'red'})})})});
+    const {ctx, calls} = fakeContext(100, 100);
+    await layer.drawTo({ctx, extent: [0, 0, 100, 100], projection: p3857, width: 100, height: 100, resolution: 1, pixelRatio: 1});
+    expect(finish.length).toBeGreaterThan(0);
+    expect(calls.some((c) => c[0] === 'arc')).toBe(true);
+    finish.forEach((done) => done());
+  });
+
   it('clamps world sized requests to the projection extent', async () => {
     const calls: number[][] = [];
     const s = new VectorSource({strategy: bbox, loader(extent, _r, _p, success) {

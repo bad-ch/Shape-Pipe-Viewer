@@ -119,6 +119,17 @@ describe('GeoParquet source', () => {
     expect(source.getFeatures()).toHaveLength(4 * ROWS);
   });
 
+  it('fetches a footer of up to 1 MiB with one request', async () => {
+    const ranges = mockServer();
+    await new GeoParquet({url: URL}).getMetadata();
+    expect(ranges).toHaveLength(1);
+  });
+
+  it('is progressive unless told otherwise', () => {
+    expect(new GeoParquet({url: URL}).progressive).toBe(true);
+    expect(new GeoParquet({url: URL, progressive: false}).progressive).toBe(false);
+  });
+
   it('accepts the file itself and an id column', async () => {
     const source = new GeoParquet({file: sample(), idColumn: 'number', columns: []});
     await source.loadFeatures(around(7), 1, PROJECTION);

@@ -222,12 +222,18 @@ new VectorLayer({source});
 | `dataProjection` | from the file | Any CRS registered with `registerProj4` |
 | `maxRowGroups` | `16` | Row groups requested per load, nearest to the centre first |
 | `strategy` | `bbox` | |
+| `progressive` | `true` | Show each row group as soon as it has arrived; `false`: the layer waits for all of the extent |
 | `memoryLimit` | `256` | MiB of features kept, see [below](#geoparquet-memory-limit); `Infinity`: nothing is unloaded |
 | `compressors` | by the codecs of the file | Snappy is built in, ZSTD, GZIP, Brotli and LZ4 come from `hyparquet-compressors` |
 | `headers` | | Request headers |
 
 `getMetadata()` resolves with `rowCount`, `rowGroups` (rows and extent), `geometryColumn`, `dataProjection`, `extent`
 and the `parquet` footer. `getMemoryUsage()` returns the estimated MiB of the loaded features.
+
+The footer is requested by the first load. Call `getMetadata()` right after creating the source to read it earlier, for
+instance while the terrain is still loading. With `progressive`, the layers below are not held back by the download, but
+the map may report the end of rendering while row groups are still on their way (`featuresloadend` tells when they are
+there).
 
 How much is downloaded depends on the file. Partial reads need spatially sorted rows, row groups of some thousand rows and
 a bounding box column (GeoParquet 1.1 `covering`, or `bbox.xmin` …) or the geospatial statistics of Parquet. A row group
