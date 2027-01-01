@@ -25,6 +25,10 @@ map.getView().setCamera({position: [x, y, 3000], target: [x, y, 800]}); // camer
 map.getView().flyTo({center, zoom: 14, tilt: 1.1, duration: 3000});
 ```
 
+## Live examples
+
+Live: <https://bad-ch.github.io/Shape-Pipe-Viewer/> (a few examples need the dev server and run only locally).
+
 ## 3D specific API
 
 | Area | API |
