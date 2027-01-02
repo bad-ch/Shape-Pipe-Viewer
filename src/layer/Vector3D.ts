@@ -112,6 +112,10 @@ export default class Vector3DLayer<S extends VectorSource = VectorSource> extend
     this.invalidate_();
   }
 
+  override followsTerrain(): boolean {
+    return this.altitudeMode_ !== 'absolute';
+  }
+
   getAltitudeMode(): AltitudeMode {
     return this.altitudeMode_;
   }

@@ -104,7 +104,7 @@ export default class SelectElement extends Interaction {
       if (hit && (!best || hit.distance < best.distance)) best = {layer, element: hit.element, distance: hit.distance, point: map.fromScene(hit.point)};
     }
     const terrain = map.getTerrain();
-    if (best && !this.throughTerrain_ && terrain?.getVisible() && terrain.getOpacity() >= 1) {
+    if (best && !this.throughTerrain_ && terrain && terrain.getOpacity() >= 1) {
       const {origin, direction} = map.getView().getRayForPixel(pixel);
       const ground = terrain.intersectRay(origin, direction, map);
       const camera = map.toScene([origin[0], origin[1], origin[2] / map.getVerticalScale()]);

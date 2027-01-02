@@ -84,6 +84,11 @@ export default class Layer<S extends Source = Source> extends BaseLayer {
     return false;
   }
 
+  /** Scene layers: true while their objects take their heights from the terrain. */
+  followsTerrain(): boolean {
+    return false;
+  }
+
   /** Scene layers: create objects below `map.getSceneRoot()`. */
   attachToScene(_map: SpvMap): void {}
 

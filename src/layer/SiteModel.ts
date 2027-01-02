@@ -88,6 +88,10 @@ export default abstract class SiteModelLayer extends ModelLayer {
     return extent;
   }
 
+  override followsTerrain(): boolean {
+    return this.followTerrain_;
+  }
+
   override setPosition(position: number[]): void {
     // an explicit height ends following the terrain
     this.followTerrain_ = false;

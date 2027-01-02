@@ -34,7 +34,7 @@ export function pickSurface(map: SpvMap, pixel: number[]): SurfacePoint | null {
   raycaster.camera = map.getCamera();
 
   const terrain = map.getTerrain();
-  const ground = terrain?.getVisible() ? terrain.intersectRay(origin, direction, map) : null;
+  const ground = terrain?.intersectRay(origin, direction, map) ?? null;
   let distance = ground ? map.toScene(ground).distanceTo(raycaster.ray.origin) : Infinity;
 
   const {fov, distance: viewDistance} = view.getCameraState();

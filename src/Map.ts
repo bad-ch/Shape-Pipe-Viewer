@@ -118,6 +118,7 @@ export default class SpvMap extends BaseObject {
   private terrain_: TerrainLayer | null = null;
   private userTerrain_: TerrainLayer | null;
   private defaultTerrain_: TerrainLayer | null = null;
+  private terrainKey_: EventsKey | null = null;
   private frameIndex_ = 0;
   private animationFrame_: number | null = null;
   private renderNeeded_ = false;
@@ -522,7 +523,8 @@ export default class SpvMap extends BaseObject {
     const flat = this.mode_ === '2d';
     let terrain: TerrainLayer | null = flat ? null : this.userTerrain_;
     if (!terrain && !flat) {
-      terrain = (this.getAllLayers().find((l) => l instanceof TerrainLayer) as TerrainLayer | undefined) ?? null;
+      const terrains = this.getAllLayers().filter((l): l is TerrainLayer => l instanceof TerrainLayer);
+      terrain = terrains.find((l) => l.getVisible()) ?? terrains[0] ?? null;
     }
     if (!terrain) {
       this.defaultTerrain_ ??= flat ? flatGround() : new TerrainLayer({source: new DTMFlat()});
@@ -536,7 +538,8 @@ export default class SpvMap extends BaseObject {
         terrain.setMap(this);
         terrain.attachToScene(this);
       }
-      terrain.on('change', () => this.render());
+      if (this.terrainKey_) unByKey(this.terrainKey_);
+      this.terrainKey_ = terrain.on('change', () => this.render()) as EventsKey;
     }
   }
 
@@ -864,12 +867,12 @@ export default class SpvMap extends BaseObject {
     this.dispatchEvent(new MapEvent('precompose', this, frameState));
     let loading = false;
     for (const layer of this.mountedLayers_) {
-      if (this.isInScene_(layer) && layer.getVisible()) {
-        layer.renderScene(frameState);
-      }
+      if (!this.isInScene_(layer)) continue;
+      if (layer instanceof TerrainLayer) this.renderTerrain_(layer, frameState);
+      else if (layer.getVisible()) layer.renderScene(frameState);
     }
     if (this.terrain_ && !this.mountedLayers_.has(this.terrain_)) {
-      this.terrain_.renderScene(frameState);
+      this.renderTerrain_(this.terrain_, frameState);
     }
     this.terrain_?.updateExcavations(this);
     // after all objects are placed
@@ -923,6 +926,12 @@ export default class SpvMap extends BaseObject {
     }
   }
 
+  /** The map's terrain is drawn also while hidden, as flat ground at 0 m: the 2D layers need something to lie on. */
+  private renderTerrain_(terrain: TerrainLayer, frameState: FrameState): void {
+    terrain.setFlat(terrain === this.terrain_ && !terrain.getVisible());
+    if (terrain.getVisible() || terrain.isFlat()) terrain.renderScene(frameState);
+  }
+
   private lastViewKey_ = '';
 
   private elevationFollowing_ = false;
@@ -936,6 +945,9 @@ export default class SpvMap extends BaseObject {
       return;
     }
     if (!view.getAutoElevation() || view.getAnimating() || !this.terrain_) return;
+    // Down to the flat ground of a hidden terrain only if everything lies on the ground: data with heights of its own
+    // (3D tiles, models, absolute vectors) stays where it is, and would drop out of the view.
+    if (this.terrain_.isFlat() && this.hasOwnHeights_()) return;
     const target = this.terrain_.getElevationAt(view.getCenter()!);
     if (target === undefined) return;
     const cur = view.getCenterElevation();
@@ -946,6 +958,11 @@ export default class SpvMap extends BaseObject {
     }
     view.set('centerElevation', Math.abs(diff) < 0.5 ? target : cur + diff * 0.25, true);
     this.elevationFollowing_ = true;
+  }
+
+  /** Whether a visible 3D layer is placed by heights of its own rather than on the terrain. */
+  private hasOwnHeights_(): boolean {
+    return [...this.mountedLayers_].some((l) => this.isInScene_(l) && !(l instanceof TerrainLayer) && l.getVisible() && !l.followsTerrain());
   }
 
   /** Re-positions objects tagged with `userData.anchor = [x, y, height]` after a rebase of the floating origin. */

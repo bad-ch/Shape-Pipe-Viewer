@@ -2,7 +2,7 @@
 
 ## TerrainLayer
 
-Renders a DTM (digital terrain model) source as a level-of-detail quad-tree and drapes all visible 2D layers on it. The map uses the first `TerrainLayer` among its layers. Without one, the ground is flat at 0 m.
+Renders a DTM (digital terrain model) source as a level-of-detail quad-tree and drapes all visible 2D layers on it. The map uses the first visible `TerrainLayer` among its layers. Without one, and while the terrain is hidden, the ground is flat at 0 m, so that the 2D layers stay visible. The view goes down with it, unless a visible 3D layer has heights of its own (3D tiles, models, absolute vectors): then it stays with that data.
 
 ```ts
 const terrain = new TerrainLayer({source, maxScreenSpaceError: 4});
@@ -73,7 +73,7 @@ Methods: `setMode`, `setWalls`, `update()` (call it after the geometry or a chil
 
 ```ts
 map.getTerrain()!.setOpacity(0.35); // see-through
-map.getTerrain()!.setVisible(false); // or no ground at all
+map.getTerrain()!.setOpacity(0); // or no ground at all (setVisible(false) gives a flat ground at 0 m)
 ```
 
 A terrain with an opacity below 1 is drawn translucent, together with the walls of its pits, so that pipes, tunnels, foundations and other things below it show. `SelectElement` then selects through it.

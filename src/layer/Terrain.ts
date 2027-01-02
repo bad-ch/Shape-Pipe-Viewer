@@ -112,6 +112,7 @@ function getIndex(n: number, skirt: boolean): THREE.BufferAttribute {
 /**
  * Terrain (3D specific): renders a {@link DTMSource} as a quad-tree of meshes with screen-space-error LOD,
  * drapes all visible 2D layers of the map (Tile, Image, Vector, VectorTile …) on it, and answers elevation queries.
+ * Hiding the terrain of the map leaves a flat ground at 0 m, so that the layers on it stay visible.
  */
 export default class TerrainLayer extends Layer<DTMSource> {
   private gridSize_: number;
@@ -144,6 +145,8 @@ export default class TerrainLayer extends Layer<DTMSource> {
   private groupListener_: (() => void) | null = null;
   private visibleListener_: (() => void) | null = null;
   private loading_ = false;
+  /** Hidden, and drawn as flat ground at 0 m instead of the elevations of the source. */
+  private flat_ = false;
   private warned_ = false;
   private tmpBox_ = new THREE.Box3();
   private tmpV_ = new THREE.Vector3();
@@ -189,7 +192,19 @@ export default class TerrainLayer extends Layer<DTMSource> {
     return true;
   }
   isLoading(): boolean {
-    return this.loading_;
+    // a terrain that is not drawn does not go on loading
+    return this.loading_ && (this.getVisible() || this.flat_);
+  }
+  /** True while the hidden terrain stands in as flat ground at 0 m. */
+  isFlat(): boolean {
+    return this.flat_;
+  }
+  /** Called by the map: `true` for its terrain while that is hidden. */
+  setFlat(flat: boolean): void {
+    if (flat === this.flat_) return;
+    this.flat_ = flat;
+    if (this.group_) this.group_.visible = this.getVisible() || flat;
+    this.reset_();
   }
   setWireframe(v: boolean): void {
     this.wireframe_ = v;
@@ -385,11 +400,11 @@ export default class TerrainLayer extends Layer<DTMSource> {
     };
     map.getLayerGroup().on('change', this.groupListener_);
     this.visibleListener_ = () => {
-      if (this.group_) this.group_.visible = this.getVisible();
+      if (this.group_) this.group_.visible = this.getVisible() || this.flat_;
       map.render();
     };
     this.on('change:visible', this.visibleListener_);
-    this.group_.visible = this.getVisible();
+    this.group_.visible = this.getVisible() || this.flat_;
     for (const t of this.tiles_.values()) if (t.mesh) this.group_.add(t.mesh);
   }
 
@@ -402,6 +417,7 @@ export default class TerrainLayer extends Layer<DTMSource> {
       this.group_ = null;
     }
     this.cutter_.dispose();
+    this.flat_ = false;
     this.reset_();
   }
 
@@ -529,7 +545,7 @@ export default class TerrainLayer extends Layer<DTMSource> {
       }
       requestRender();
     };
-    if (!source.intersectsExtent(t.extent, projection)) {
+    if (this.flat_ || !source.intersectsExtent(t.extent, projection)) {
       queueMicrotask(() => done(null, true));
       return;
     }
@@ -1003,6 +1019,7 @@ export default class TerrainLayer extends Layer<DTMSource> {
    * Excavations do not change it: it is the original ground.
    */
   getElevationAt(coordinate: Coordinate): number | undefined {
+    if (this.flat_) return 0;
     const grid = this.grid_;
     if (!grid) return undefined;
     for (let z = grid.getMaxZoom(); z >= grid.getMinZoom(); z--) {
