@@ -201,7 +201,8 @@ Options: `url`, `limit`, `maxPages` (default 10), `strategy` (default `bbox`), `
 
 A [GeoParquet](https://geoparquet.org/) file read partially with HTTP range requests, without a server in between: the
 footer once, then only the row groups whose bounding box meets the requested extent (parsed by
-[hyparquet](https://github.com/hyparam/hyparquet)).
+[hyparquet](https://github.com/hyparam/hyparquet)). The geometries can be WKB or have a
+[GeoArrow encoding](#geoparquet-geometry-encodings).
 
 ```ts
 const source = new GeoParquet({
@@ -236,9 +237,23 @@ the map may report the end of rendering while row groups are still on their way 
 there).
 
 How much is downloaded depends on the file. Partial reads need spatially sorted rows, row groups of some thousand rows and
-a bounding box column (GeoParquet 1.1 `covering`, or `bbox.xmin` …) or the geospatial statistics of Parquet. A row group
+a bounding box column (GeoParquet 1.1 `covering`, or `bbox.xmin` …), the geospatial statistics of Parquet or geometries in a
+GeoArrow encoding. A row group
 is read as a whole and all its features are added; limit the extents with `strategy` (or the layer with `minZoom`) for large
 files.
+
+#### GeoParquet geometry encodings
+
+The `encoding` of the geometry column in the metadata of the file says how the geometries are stored:
+
+| `encoding` | Column |
+|------------|--------|
+| `WKB` (default) | One binary value per geometry |
+| `point`, `linestring`, `polygon`, `multipoint`, `multilinestring`, `multipolygon` | GeoArrow (GeoParquet 1.1): a position is a struct `{x, y}`, with `z` and `m` if present, in nested lists |
+
+A GeoArrow column holds one geometry type only. Its `x` and `y` are ordinary Parquet columns, so their statistics give
+the extent of each row group, without a bounding box column. Decoding creates the same features as for WKB. Example:
+[`examples/geoparquet-geoarrow.ts`](../examples/geoparquet-geoarrow.ts).
 
 #### GeoParquet memory limit
 
@@ -282,8 +297,8 @@ Of the source in general:
 * A row group is the smallest unit which is read; the page index of Parquet is not used. Files with very large row groups
   download and decode much more than is shown.
 * Decoding runs on the main thread, so large row groups can make the map stutter while they arrive.
-* Only WKB encoded geometries are supported, not the GeoArrow encodings. A CRS other than longitude / latitude or Web
-  Mercator has to be registered with `registerProj4`.
+* Geometries are WKB or GeoArrow inside Parquet; Arrow IPC / Feather files and Arrow tables are not read.
+* A CRS other than longitude / latitude or Web Mercator has to be registered with `registerProj4`.
 * The file is assumed not to change while it is used; `refresh()` reads it again.
 
 ## ArcGIS REST API

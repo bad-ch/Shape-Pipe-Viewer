@@ -35,6 +35,20 @@ function sample({geo = {}, statistics = true}: {geo?: object; statistics?: boole
   });
 }
 
+/** A file with a geometry column in a GeoArrow encoding: `depth` lists around positions with the fields `dims`. */
+function geoArrow(encoding: string, depth: number, data: unknown[], {dims = ['x', 'y'], rowGroupSize = ROWS} = {}): ArrayBuffer {
+  const node = (name: string, level: number, repetition_type: 'OPTIONAL' | 'REQUIRED'): any[] =>
+    level
+      ? [{name, repetition_type, converted_type: 'LIST', num_children: 1}, {name: 'list', repetition_type: 'REPEATED', num_children: 1}, ...node('element', level - 1, 'REQUIRED')]
+      : [{name, repetition_type, num_children: dims.length}, ...dims.map((dim) => ({name: dim, type: 'DOUBLE', repetition_type: 'REQUIRED'}))];
+  return parquetWriteBuffer({
+    schema: [{name: 'root', num_children: 1}, ...node('geometry', depth, 'OPTIONAL')],
+    columnData: [{name: 'geometry', data}],
+    rowGroupSize,
+    kvMetadata: [{key: 'geo', value: JSON.stringify({version: '1.1.0', primary_column: 'geometry', columns: {geometry: {encoding}}})}],
+  });
+}
+
 /** A server which answers the range requests of the file. */
 function mockServer(body = sample()) {
   const ranges: Array<[number, number]> = [];
@@ -146,6 +160,50 @@ describe('GeoParquet source', () => {
     await source.loadFeatures(around(7), 1, PROJECTION);
     expect(ranges.length).toBe(2 * requests);
     expect(source.getFeatures()).toHaveLength(ROWS);
+  });
+
+  describe('GeoArrow encodings', () => {
+    const position = ([x, y]: number[]) => ({x, y});
+    const line = [[7, 47], [7.1, 47], [7.1, 47.1]];
+    const ring = [...line, line[0]];
+    const hole = [[7.06, 47.02], [7.08, 47.02], [7.08, 47.04], [7.06, 47.02]];
+
+    it.each([
+      ['point', 'Point', 0, line[0]],
+      ['linestring', 'LineString', 1, line],
+      ['polygon', 'Polygon', 2, [ring, hole]],
+      ['multipoint', 'MultiPoint', 1, line],
+      ['multilinestring', 'MultiLineString', 2, [line, hole]],
+      ['multipolygon', 'MultiPolygon', 3, [[ring, hole], [hole]]],
+    ])('reads %s geometries', async (encoding, type, depth, coordinates) => {
+      const nest = (value: any, level: number): any => (level ? value.map((part: any) => nest(part, level - 1)) : position(value));
+      // the second row has no geometry
+      const source = new GeoParquet({file: geoArrow(encoding, depth, [nest(coordinates, depth), null])});
+      await source.loadFeatures([-180, -90, 180, 90], 1, getProjection('EPSG:4326')!);
+      expect(source.getFeatures()).toHaveLength(1);
+      const geometry = source.getFeatures()[0].getGeometry() as any;
+      expect(geometry.getType()).toBe(type);
+      expect(geometry.getCoordinates()).toEqual(coordinates);
+    });
+
+    it('keeps z', async () => {
+      const source = new GeoParquet({file: geoArrow('point', 0, [{x: 7, y: 47, z: 500}], {dims: ['x', 'y', 'z']})});
+      await source.loadFeatures([-180, -90, 180, 90], 1, getProjection('EPSG:4326')!);
+      expect((source.getFeatures()[0].getGeometry() as any).getCoordinates()).toEqual([7, 47, 500]);
+    });
+
+    it('finds the row groups of the extent by the statistics of the x and y columns', async () => {
+      // two row groups of squares, at longitude 7 and 8
+      const squares = [7, 8].flatMap((lon) => Array.from({length: 3}, () => [[[lon, 47], [lon + 0.001, 47], [lon + 0.001, 47.001], [lon, 47]].map(position)]));
+      const source = new GeoParquet({file: geoArrow('polygon', 2, squares, {rowGroupSize: 3})});
+      const {rowGroups} = await source.getMetadata();
+      expect(rowGroups.map((g) => g.extent)).toEqual([
+        [7, 47, 7.001, 47.001],
+        [8, 47, 8.001, 47.001],
+      ]);
+      await source.loadFeatures(around(8), 1, PROJECTION);
+      expect(source.getFeatures().map((f) => f.getId())).toEqual([3, 4, 5]);
+    });
   });
 
   describe('memory limit', () => {
@@ -269,7 +327,7 @@ describe('GeoParquet source', () => {
   it('reports an unknown projection and an unsupported encoding', async () => {
     mockServer(sample({geo: {crs: {id: {authority: 'EPSG', code: 99999}}}}));
     await expect(new GeoParquet({url: URL}).getMetadata()).rejects.toThrow(/EPSG:99999/);
-    mockServer(sample({geo: {encoding: 'point'}}));
-    await expect(new GeoParquet({url: URL}).getMetadata()).rejects.toThrow(/encoding "point"/);
+    mockServer(sample({geo: {encoding: 'WKT'}}));
+    await expect(new GeoParquet({url: URL}).getMetadata()).rejects.toThrow(/encoding "WKT"/);
   });
 });

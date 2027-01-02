@@ -1,6 +1,7 @@
 import {asyncBufferFromUrl, parquetMetadataAsync, parquetReadObjects, type AsyncBuffer, type Compressors, type FileMetaData, type RowGroup} from 'hyparquet';
 import VectorSource, {type FeatureLoader, type Options as VectorOptions} from './Vector';
 import Feature from '../Feature';
+import {geoArrowToGeoJSON, isGeoArrowEncoding, type GeoArrowEncoding} from '../format/GeoArrow';
 import {createGeometry} from '../format/GeoJSON';
 import {bbox as bboxStrategy} from '../loadingstrategy';
 import type {LoadingStrategy} from '../loadingstrategy';
@@ -56,7 +57,13 @@ export type GeoParquetMetadata = {
   parquet: FileMetaData;
 };
 
-type Opened = GeoParquetMetadata & {file: AsyncBuffer; columns: string[]; compressors: Compressors | undefined};
+type Opened = GeoParquetMetadata & {
+  file: AsyncBuffer;
+  columns: string[];
+  compressors: Compressors | undefined;
+  /** `null`: WKB, which hyparquet decodes itself. */
+  encoding: GeoArrowEncoding | null;
+};
 
 /** A row group which is loaded or on its way. */
 type Group = {
@@ -97,9 +104,10 @@ const VALUE_BYTES = 24;
 /**
  * `spv/source/GeoParquet` – features of a GeoParquet file, read partially: the footer once, then only the row groups
  * whose bounding box meets the requested extent. That works well for files which are spatially sorted, have row groups
- * of some thousand rows and a bounding box column (GeoParquet 1.1 `covering`) or geospatial statistics. A row group is
- * loaded as a whole and unloaded as a whole when the features exceed `memoryLimit`. The features of each row group are
- * shown as soon as it has arrived (`progressive`); `getMetadata()` reads the footer ahead of the first load.
+ * of some thousand rows and a bounding box column (GeoParquet 1.1 `covering`), geospatial statistics or GeoArrow
+ * geometries. The geometries are WKB or have a GeoArrow encoding (`point` … `multipolygon`). A row group is loaded as
+ * a whole and unloaded as a whole when the features exceed `memoryLimit`. The features of each row group are shown as
+ * soon as it has arrived (`progressive`); `getMetadata()` reads the footer ahead of the first load.
  *
  * Which row groups are still needed is told by the requests: layers ask for everything they show again after features
  * have been added. A row group which was not asked for since then is not shown, and of those the least recently
@@ -283,7 +291,9 @@ export default class GeoParquet extends VectorSource {
       geo?.primary_column ?? parquet.schema.find((e) => e.logical_type?.type === 'GEOMETRY' || e.logical_type?.type === 'GEOGRAPHY')?.name ?? 'geometry';
     if (!names.includes(geometryColumn)) throw new Error(`GeoParquet: no geometry column "${geometryColumn}" in the file`);
     const column = geo?.columns?.[geometryColumn];
-    if (column?.encoding && column.encoding !== 'WKB') throw new Error(`GeoParquet: unsupported geometry encoding "${column.encoding}" (only WKB)`);
+    const encodingName: string = column?.encoding ?? 'WKB';
+    const encoding = isGeoArrowEncoding(encodingName) ? encodingName : null;
+    if (!encoding && encodingName !== 'WKB') throw new Error(`GeoParquet: unsupported geometry encoding "${encodingName}" (only WKB and GeoArrow)`);
 
     const covering = findCovering(parquet, column);
     let rowStart = 0;
@@ -308,6 +318,7 @@ export default class GeoParquet extends VectorSource {
       dataProjection: this.findProjection_(column),
       extent: column?.bbox ? toExtent2D(column.bbox) : null,
       columns: wanted,
+      encoding,
       compressors: this.compressors_ ?? (await compressorsFor(parquet)),
     };
   }
@@ -401,7 +412,9 @@ export default class GeoParquet extends VectorSource {
     let bytes = 0;
     rows.forEach((row, i) => {
       const {[opened.geometryColumn]: value, ...properties} = row;
-      const geometry = value ? createGeometry(value) : null;
+      if (!value) return;
+      const object = opened.encoding ? geoArrowToGeoJSON(value, opened.encoding) : value;
+      const geometry = createGeometry(object);
       if (!geometry) return;
       if (transform) geometry.applyTransform(transform);
       for (const key in properties) properties[key] = plainValue(properties[key]);
@@ -410,7 +423,7 @@ export default class GeoParquet extends VectorSource {
       feature.setProperties(properties, true);
       feature.setGeometry(geometry);
       features.push(feature);
-      bytes += FEATURE_BYTES + VERTEX_BYTES * countVertices(value) + valueBytes(properties);
+      bytes += FEATURE_BYTES + VERTEX_BYTES * countVertices(object) + valueBytes(properties);
     });
     return {features, bytes};
   }
@@ -456,7 +469,10 @@ function findCovering(parquet: FileMetaData, column: any): Covering | null {
   return covering.every((path) => paths.has(path)) ? covering : null;
 }
 
-/** Bounding box of a row group out of the statistics of its bounding box columns or of its geometry column. */
+/**
+ * Bounding box of a row group out of the statistics of its bounding box columns or of its geometry column: geospatial
+ * statistics (WKB) or those of the x and y columns (GeoArrow).
+ */
 function groupExtent(group: RowGroup, covering: Covering | null, geometryColumn: string): Extent | null {
   const meta = (path: string) => group.columns.find((c) => c.meta_data?.path_in_schema.join('.') === path)?.meta_data;
   if (covering) {
@@ -468,7 +484,18 @@ function groupExtent(group: RowGroup, covering: Covering | null, geometryColumn:
     if (values.every(Number.isFinite)) return values;
   }
   const box = meta(geometryColumn)?.geospatial_statistics?.bbox;
-  return box ? [box.xmin, box.ymin, box.xmax, box.ymax] : null;
+  if (box) return [box.xmin, box.ymin, box.xmax, box.ymax];
+  const values = BBOX_KEYS.map((key) => {
+    // e.g. `geometry.x` of points, `geometry.list.element.list.element.x` of polygons
+    const coordinate = group.columns.find((c) => {
+      const path = c.meta_data?.path_in_schema;
+      return path && path.length > 1 && path[0] === geometryColumn && path[path.length - 1] === key[0];
+    });
+    const statistics = coordinate?.meta_data?.statistics;
+    const value = key.endsWith('min') ? statistics?.min_value : statistics?.max_value;
+    return value === undefined ? NaN : Number(value);
+  });
+  return values.every(Number.isFinite) ? values : null;
 }
 
 /** GeoParquet `bbox`: `[xmin, ymin, xmax, ymax]` or with z `[xmin, ymin, zmin, xmax, ymax, zmax]`. */
