@@ -865,6 +865,10 @@ export default class SpvMap extends BaseObject {
 
     this.lights_.forEach((l) => l.update(frameState));
     this.dispatchEvent(new MapEvent('precompose', this, frameState));
+    // before anything is loaded or drawn: what depends on the zoom of the view (clusters, heat maps) is updated
+    for (const layer of this.mountedLayers_) {
+      if (layer instanceof Layer && layer.getVisible()) layer.prepareFrame(frameState.viewState);
+    }
     let loading = false;
     for (const layer of this.mountedLayers_) {
       if (!this.isInScene_(layer)) continue;

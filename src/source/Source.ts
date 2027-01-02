@@ -1,4 +1,5 @@
 import BaseObject from '../Object';
+import type {ViewState} from '../render/FrameState';
 import type {Extent} from '../extent';
 import {get as getProjection, type ProjectionLike} from '../proj';
 import type Projection from '../proj/Projection';
@@ -54,6 +55,8 @@ export default class Source extends BaseObject {
   getInterpolate(): boolean {
     return this.interpolate;
   }
+  /** Called by a map before each frame in which a layer with this source is visible. */
+  prepareFrame(_viewState: ViewState): void {}
   /** Reloads the source data. */
   refresh(): void {
     this.changed();

@@ -34,6 +34,18 @@ export function snapCells(extent: Extent): Extent[] {
   return cells;
 }
 
+/** Loads what `source` has in `extent` for a drape tile; a progressive source is not waited for. */
+export async function loadForDrape(source: VectorSource, extent: Extent, request: DrapeRequest): Promise<void> {
+  const {projection, signal} = request;
+  // sources load fixed grid cells around the extent so that neighbouring drape tiles share the requests
+  const resolution = request.resolution * (request.pixelRatio ?? 1);
+  const loading = Promise.all(snapCells(extent).map((cell) => source.loadFeatures(cell, resolution, projection)));
+  // a progressive source reports new features with `change`, upon which the layer is drawn again
+  if (source.progressive) void loading;
+  else await abortable(loading, signal);
+  throwIfAborted(signal);
+}
+
 /** `spv/layer/Vector` – features drawn with the canvas renderer and draped on the terrain through `drawTo`. */
 export default class VectorLayer<S extends VectorSource = VectorSource> extends Layer<S> {
   private style_: StyleLike | null = null;
@@ -78,18 +90,12 @@ export default class VectorLayer<S extends VectorSource = VectorSource> extends 
 
   override async drawTo(request: DrapeRequest): Promise<void> {
     const source = this.getSource();
-    const {ctx, extent, projection, width, height, resolution, signal} = request;
+    const {ctx, extent, width, height, resolution, signal} = request;
     if (!source || !this.style_ || !(await whenSourceReady(source, signal))) return;
     throwIfAborted(signal);
     const pixelRatio = request.pixelRatio ?? 1;
     const loadExtent = buffer(extent, this.renderBuffer_ * resolution);
-    // sources load fixed grid cells around the extent so that neighbouring drape tiles share the requests
-    const res = resolution * pixelRatio;
-    const loading = Promise.all(snapCells(loadExtent).map((cell) => source.loadFeatures(cell, res, projection)));
-    // a progressive source reports new features with `change`, upon which the layer is drawn again
-    if (source.progressive) void loading;
-    else await abortable(loading, signal);
-    throwIfAborted(signal);
+    await loadForDrape(source, loadExtent, request);
     const features = source.getFeaturesInExtent(loadExtent);
     if (!features.length) return;
     withGroupAlpha(ctx, width, height, (c) => {

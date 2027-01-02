@@ -1,4 +1,4 @@
-import type {FrameState, DrapeRequest} from '../render/FrameState';
+import type {FrameState, DrapeRequest, ViewState} from '../render/FrameState';
 import type Source from '../source/Source';
 import type SpvMap from '../Map';
 import BaseLayer, {type Options as BaseOptions} from './Base';
@@ -77,6 +77,11 @@ export default class Layer<S extends Source = Source> extends BaseLayer {
 
   drawTo(_request: DrapeRequest): Promise<void> {
     return Promise.resolve();
+  }
+
+  /** Called by the map before each frame in which the layer is visible. */
+  prepareFrame(viewState: ViewState): void {
+    this.source_?.prepareFrame(viewState);
   }
 
   /** True for layers that render three.js objects themselves. */

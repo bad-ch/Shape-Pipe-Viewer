@@ -30,6 +30,11 @@ export function normalizeAngle(angle: number): number {
   return angle - 2 * Math.PI * Math.floor((angle + Math.PI) / (2 * Math.PI));
 }
 
+/** `resolution` rounded to half zoom steps: what depends on the zoom is not rebuilt on every change of it. */
+export function snapResolution(resolution: number): number {
+  return 2 ** (Math.round(Math.log2(resolution) * 2) / 2);
+}
+
 export function solveLinearSystem(): never {
   throw new Error('not implemented');
 }

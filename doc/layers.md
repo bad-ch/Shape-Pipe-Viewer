@@ -61,6 +61,29 @@ layer.setStyle(otherStyle); // undefined: default style, null: draw nothing
 | `style` | default style | `Style`, `Style[]` or `(feature, resolution) => ...` |
 | `renderBuffer` | `100` | Pixels around the drawn extent, so that symbols at edges are complete |
 
+## HeatmapLayer
+
+The density of the points of **any vector source**, draped on the terrain. The same source can be shown by a
+`VectorLayer` instead, or as well.
+
+```ts
+new HeatmapLayer({
+  source: new VectorSource({url: 'quakes.geojson', format: new GeoJSON()}),
+  radius: 6,
+  blur: 12,
+  weight: (feature) => (feature.get('mag') - 2) / 40,
+});
+```
+
+- Options: `gradient` (colours from low to high), `radius` (px, default 8), `blur` (px, default 15), `weight` (property name
+  or function with a value from 0 to 1; default the property `weight`, 1 without it) and the common layer options.
+- `get`/`set` for `Gradient`, `Radius` and `Blur`.
+- Only `Point` and `MultiPoint` geometries count.
+- `radius` and `blur` are screen px at the view centre (in half zoom steps); all terrain tiles use the same size in map
+  units, so the heat map has no seams.
+
+Example: [`examples/heatmap.ts`](../examples/heatmap.ts). To group points instead see [`Cluster`](sources.md#cluster).
+
 ## VectorTileLayer
 
 ```ts

@@ -105,7 +105,13 @@ export default class FontIcon {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
     // centred on the ink of the glyph: symbol fonts differ in where their baseline is
-    const m = ctx.measureText(this.getGlyph());
+    let m = ctx.measureText(this.getGlyph());
+    // longer texts (the count of a cluster) are made to fit into the disc
+    const room = px * 0.76;
+    if (disc && m.width > room) {
+      ctx.font = this.getFont((px - 2 * lineWidth) * 0.68 * (room / m.width));
+      m = ctx.measureText(this.getGlyph());
+    }
     const y = center + ((m.actualBoundingBoxAscent ?? 0) - (m.actualBoundingBoxDescent ?? 0)) / 2;
     if (lineWidth && !disc) {
       ctx.lineWidth = 2 * lineWidth;

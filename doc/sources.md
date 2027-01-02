@@ -165,6 +165,37 @@ new VectorSource({
 
 Events: `addfeature`, `changefeature`, `removefeature`, `clear`, `featuresloadstart`, `featuresloadend`, `featuresloaderror`.
 
+### Cluster
+
+`Cluster` groups the points of **any other vector source** (`VectorSource`, WFS, OGC API Features, GeoParquet, FlatGeobuf,
+ArcGIS features, …) which are close to each other on screen. Wrap a source to cluster it, use it directly to not.
+
+```ts
+const points = new VectorSource({url: 'points.geojson', format: new GeoJSON()});
+const clusters = new Cluster({source: points, distance: 45, minDistance: 20});
+new Vector3DLayer({
+  source: clusters,
+  altitudeMode: 'clampToGround',
+  style: (feature) => {
+    const count = feature.get('features').length;
+    return new Style({
+      image: new FontIcon({glyph: String(count), font: 'sans-serif', color: '#fff', background: new Fill({color: '#2563eb'})}),
+    });
+  },
+});
+```
+
+- Every feature of a `Cluster` is a point with the clustered features in `feature.get('features')`, also a cluster of one.
+- Options: `source`, `distance` (px, default 20), `minDistance` (px, default 0), `geometryFunction`, `createCluster`.
+  Only `Point` geometries are clustered; `geometryFunction` returns the point of other features (or `null` to skip them).
+- Methods: `getSource`/`setSource`, `getDistance`/`setDistance`, `getMinDistance`/`setMinDistance`, `setResolution`.
+- On a map the clusters follow the zoom of the view in half zoom steps. Without a map they follow the resolution of
+  `loadFeatures`.
+- A `VectorLayer` drapes the clusters on the terrain. In a tilted 3D view its symbols can be cut where terrain tiles of
+  different detail meet, so prefer a `Vector3DLayer` there; in a [2D map](map-and-view.md#2d-mode) draping is fine.
+
+Example: [`examples/cluster.ts`](../examples/cluster.ts). For a density surface see [`HeatmapLayer`](layers.md#heatmaplayer).
+
 ### WFS
 
 ```ts

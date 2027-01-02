@@ -43,6 +43,7 @@ map.getView().flyTo({center, zoom: 14, tilt: 1.1, duration: 3000});
 | Terrain | `TerrainLayer` (`gridSize`, `maxScreenSpaceError`, `drapeSize`, `minDrapeZoom`, `wireframe`, `prefetchLevels`, `maxConcurrentLoads`), `Map#getElevation`, `Map#getCoordinateFromPixel3D`, `Map#setExaggeration` |
 | DTM sources | `DTMGeoTIFF`, `DTMCOG` (blocks decoded in a worker `pool`, kept in a `decodedCacheSize` MiB cache), `DTMGeoTIFFTile` (raster tiles of GeoTIFF; `reuseAncestors` samples deep terrain tiles from coarser data tiles), `DTMEsriAsciiGrid`, `DTMRaster`, `DTMFlat`, `DTMSwissALTI3D` (swisstopo km² COGs found via STAC, with a `fallback` DTM) |
 | 2D on DTM | `TileLayer`, `ImageLayer`, `VectorLayer`, `VectorTileLayer` with XYZ, OSM, TileWMS, ImageWMS, WMTS, OGCMap, OGCMapTile, COG (aerial photos and satellite images), ImageArcGISRest, TileArcGISRest, ArcGISFeatures, WFS, OGCApiFeatures, GeoParquet, FlatGeobuf, OGCVectorTile, Protomaps (PMTiles), VectorSource |
+| Clusters, heat maps | For the points of any vector source: `Cluster` (a source which wraps another one, [details](doc/sources.md#cluster)) and `HeatmapLayer` ([details](doc/layers.md#heatmaplayer)) |
 | Vector formats | `GeoJSON`, `JSONFG` (OGC JSON-FG: circular arcs, compound curves, prisms, polyhedra), `GML` (2, 3.1 and 3.2: WFS responses, curves, solids), `KML` (with its styles), `GPX`, `WKT` (read and write) and `MVT` (read), as `format` of a vector (tile) source ([details](doc/vector-data.md#formats)) |
 | GeoParquet | `GeoParquet`: partial reads with HTTP range requests, only the row groups around the view of a large file, unloaded again above a memory limit, geometries as WKB or GeoArrow, parsed by [hyparquet](https://github.com/hyparam/hyparquet) ([details](doc/sources.md#geoparquet)) |
 | FlatGeobuf | `FlatGeobuf`: partial reads with HTTP range requests, only the index nodes and features around the view of a large file, unloaded again above a memory limit ([details](doc/sources.md#flatgeobuf)) |
@@ -86,6 +87,7 @@ WKT or GeoJSON ([details](doc/vector-data.md#kml-gpx-and-wkt)).
 `source-arcgis-map`, `source-arcgis-map-tiled` and `source-arcgis-map-cached` show ArcGIS map services, `source-arcgis-features`
 and `source-arcgis-features-classes` feature services with their symbology and legend
 ([details](doc/sources.md#arcgis-rest-api)).
+`vector-cluster` clusters the earthquakes around Japan and `vector-heatmap` draws those of California as a heat map.
 `source-geoparquet` shows the buildings of Switzerland out of one 383 MB GeoParquet file, of which only the parts around the
 view are downloaded ([details](doc/sources.md#geoparquet)).
 `source-flatgeobuf` shows the same buildings out of a 704 MB FlatGeobuf file, read through its spatial index
