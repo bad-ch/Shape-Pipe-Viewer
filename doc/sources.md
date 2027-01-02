@@ -301,6 +301,54 @@ Of the source in general:
 * A CRS other than longitude / latitude or Web Mercator has to be registered with `registerProj4`.
 * The file is assumed not to change while it is used; `refresh()` reads it again.
 
+### FlatGeobuf
+
+A [FlatGeobuf](https://flatgeobuf.org/) file read partially with HTTP range requests, without a server in between: the
+header once, then the nodes of its spatial index (a packed Hilbert R-tree) which meet the requested extent, then only the
+features below them.
+
+```ts
+const source = new FlatGeobuf({
+  url: 'https://data.source.coop/vida/google-microsoft-osm-open-buildings/flatgeobuf/by_country/country_iso=CHE/CHE.fgb',
+  columns: ['bf_source', 'area_in_meters'],
+  // nothing is requested for coarse, far away terrain tiles
+  strategy: (extent) => (extent[2] - extent[0] <= 4100 ? [extent] : []),
+});
+new VectorLayer({source});
+```
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `url` | | The file; the server has to answer range requests and allow CORS |
+| `file` | | Instead of `url`: an `ArrayBuffer`, a `Blob` / `File`, or an object with `slice(start, end)` |
+| `columns` | all | Attributes kept as feature properties. It saves memory, not bytes: features are stored whole |
+| `idColumn` | number of the feature in the file | Attribute used as feature id |
+| `dataProjection` | from the file | Any CRS registered with `registerProj4` |
+| `maxFeatures` | `50000` | Features requested per load, nearest to the centre first (counted in whole chunks) |
+| `chunkSize` | `256` | Features requested and unloaded together, rounded down to a level of the index |
+| `strategy` | `bbox` | |
+| `progressive` | `true` | Show each chunk as soon as it has arrived; `false`: the layer waits for all of the extent |
+| `memoryLimit` | `256` | MiB of features kept, as for [GeoParquet](#geoparquet-memory-limit); `Infinity`: nothing is unloaded |
+| `headers` | | Request headers |
+
+`getMetadata()` resolves with `featureCount`, `geometryType`, `dataProjection`, `extent`, `indexed` and the `header`
+(columns, CRS, title …). `getMemoryUsage()` returns the estimated MiB of the loaded features. Call `getMetadata()` right
+after creating the source to read the header earlier than with the first load.
+
+The features are loaded in chunks: the 256 neighbours below one node of the index, so a load also brings some features
+outside of the extent. Chunks which were read before are not requested again, and the upper levels of the index are
+cached. The example [`examples/flatgeobuf.ts`](../examples/flatgeobuf.ts) shows all buildings of Switzerland: of a file of
+704 MB, a view of some blocks of Bern takes about half a megabyte.
+
+Limitations:
+
+* A file **without a spatial index** is downloaded and decoded as a whole (`ogr2ogr` writes the index by default).
+* Geometry types without a GeoJSON equivalent (curves, surfaces, TIN) are skipped; `m` values are kept as a fourth
+  ordinate.
+* Decoding runs on the main thread.
+* The [limitations of the memory limit](#geoparquet-limitations) apply, with chunks instead of row groups.
+* The file is assumed not to change while it is used; `refresh()` reads it again.
+
 ## ArcGIS REST API
 
 Map, image and feature services of ArcGIS Server and ArcGIS Online. The sources of map services follow OpenLayers (`ImageArcGISRest`, `TileArcGISRest`); all three read the legend graphics from the service metadata (`getLegend()`), which the [`Legend` control](interactions-and-controls.md#controls) shows. Examples: [`examples/arcgis.ts`](../examples/arcgis.ts).

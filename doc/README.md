@@ -9,7 +9,7 @@ Shape-Pipe-Viewer (Spv) is a 3D map framework written in TypeScript. It renders 
 | [Getting started](getting-started.md) | Installation and runnable examples |
 | [Map and View](map-and-view.md) | `Map`, `View`, camera, map events |
 | [Layers](layers.md) | Tile, image, vector, vector tile and group layers |
-| [Sources](sources.md) | XYZ, OSM, WMS, WMTS, WFS, OGC API, GeoParquet, ArcGIS REST, vector sources |
+| [Sources](sources.md) | XYZ, OSM, WMS, WMTS, WFS, OGC API, GeoParquet, FlatGeobuf, ArcGIS REST, vector sources |
 | [Terrain](terrain.md) | `TerrainLayer` and elevation (DTM) sources |
 | [3D content](3d-content.md) | 3D vectors, IFC (BIM) and COLLADA models, 3D Tiles, lights, haze, custom three.js objects |
 | [Vector data](vector-data.md) | Features, geometries, styles, formats |
